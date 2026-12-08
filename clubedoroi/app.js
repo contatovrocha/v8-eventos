@@ -235,6 +235,7 @@ function shell(title, body, opts = {}) {
       <a class="nav-me dk" href="#/u/${S.user.id}">${av(S.me, 'sm')}<span class="grow ell"><b class="ell">${h(S.me.full_name || '')}</b><small class="ell">${h(coName(S.me) || 'Meu perfil')}</small></span></a>
     </nav>`;
   window.scrollTo(0, 0);
+  if (window.liveNavDot) liveNavDot();
   return $('#view');
 }
 const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -496,6 +497,7 @@ async function loadStories() {
   $('#mystory', box).onclick = () => mineSt ? sheet(`<h2>Seu story</h2><div class="menu"><button class="it" data-a="v">${I('eye')}<span class="grow">Ver meus stories</span></button><button class="it" data-a="n">${I('plus')}<span class="grow">Novo story</span></button></div>`, (el, close) => {
       $('[data-a=v]', el).onclick = () => { close(); openStories([S.user.id], 0); }; $('[data-a=n]', el).onclick = () => { close(); storyComposer(); }; }) : storyComposer();
   loadMemberBanners(data || []);
+  if (window.liveBubbles) liveBubbles(box);
 }
 function musicChip(o, cls = '') { if (!o.music_title) return ''; const u = o.music_url ? safeUrl(o.music_url) : ''; return `<${u ? `a href="${h(u)}" target="_blank" rel="noopener"` : 'span'} class="music ${cls}">${I('music', 14)}<span class="ell">${h(o.music_title)}</span></${u ? 'a' : 'span'}>`; }
 function storyOverlayHtml(o) {

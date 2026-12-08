@@ -261,6 +261,31 @@ async function liveEditor(l = null) {
   });
 }
 
+/* Quem abre o app com uma live no ar vê: bolinha "AO VIVO" na barra de stories e ponto vermelho no botão Live. */
+window.LIVE_NOW = [];
+async function liveRefreshOn() {
+  const { data } = await sb.from('lives').select('id,title,kind,host_id,host_name,cover_url,youtube_id').eq('status', 'live').order('starts_at', { ascending: false });
+  window.LIVE_NOW = data || []; liveNavDot(); return window.LIVE_NOW;
+}
+function liveNavDot() { $$('.nav a[href="#/live"]').forEach((a) => a.classList.toggle('lvon', window.LIVE_NOW.length > 0)); }
+async function liveBubbles(box, cached = false) {
+  if (!box) return;
+  const list = cached ? window.LIVE_NOW : await liveRefreshOn();
+  $$('.lvb', box).forEach((x) => x.parentNode.removeChild(x));
+  if (!list.length || !box.isConnected) return;
+  const get = await loadProfiles(list.map((l) => l.host_id));
+  const html = list.map((l) => { const p = l.host_id ? get(l.host_id) : null;
+    const who = isMeet(l) ? 'Encontro' : ((p && p.full_name) || l.host_name || 'Live').split(' ')[0];
+    return `<a class="story lvb" href="#/live-ver/${l.id}" aria-label="${h(l.title)}"><div class="ring onair">${p ? av(p) : `<img class="av" src="${h(liveCover(l))}" alt="">`}<i class="lvtag">AO VIVO</i></div><b class="ell">${h(who)}</b><span class="ell">${h(l.title)}</span></a>`; }).join('');
+  const mine = $('#mystory', box); if (mine) mine.insertAdjacentHTML('afterend', html); else box.insertAdjacentHTML('afterbegin', html);
+}
+const liveBoot = setInterval(() => {
+  if (!S.me || S.me.status !== 'active') return; clearInterval(liveBoot);
+  liveRefreshOn().then(() => { const b = $('#stories'); if (b && !$('.lvb', b)) liveBubbles(b, true); });
+  sb.channel('lives-on').on('postgres_changes', { event: '*', schema: 'public', table: 'lives' }, debounce(async () => { await liveRefreshOn(); const b = $('#stories'); if (b) liveBubbles(b, true); }, 500)).subscribe();
+  setInterval(liveRefreshOn, 120000);
+}, 500);
+
 /* Administração > Ajustes: chave do Daily (sala de vídeo). Só o Super Admin salva; o app nunca lê a chave de volta. */
 async function liveKeyCard(box) {
   if (!box || !isSuper()) return;
