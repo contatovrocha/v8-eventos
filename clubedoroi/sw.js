@@ -1,7 +1,7 @@
 // Service worker: deixa o app instalável e abre a casca sem internet.
 // O Supabase (outro domínio) e as fontes vão sempre direto para a rede.
-const CACHE = 'cdr-net-v13';
-const SHELL = ['./', 'index.html', 'app.css?v=13', 'app.js?v=13', 'publish.js?v=13', 'live.js?v=13', 'vendor/supabase-2.65.0.js', 'manifest.webmanifest',
+const CACHE = 'cdr-net-v14';
+const SHELL = ['./', 'index.html', 'app.css?v=14', 'app.js?v=14', 'publish.js?v=14', 'live.js?v=14', 'vendor/supabase-2.65.0.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'img/hero.jpg', 'sounds/clube-do-roi.mp3', 'sounds/clube-do-roi.m4a'];
 
 self.addEventListener('install', e => {

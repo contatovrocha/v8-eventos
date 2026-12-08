@@ -810,3 +810,16 @@ a.gold{text-decoration:underline;text-underline-offset:3px;text-decoration-color
   .lv-feed{grid-column:2;grid-row:2/4;border:1px solid var(--line2);border-radius:18px;background:rgba(255,255,255,.02)}
   .lv-bar{grid-column:2;grid-row:4;padding:10px 0 0}
 }
+/* encontro online */
+.lv-kind{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:12px}
+.lv-kind button{height:40px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px}
+.lv-kind button.on{background:#fff;color:#000}
+.lv-seg.two{grid-template-columns:1fr 1fr}
+.lv-player.lv-meet{aspect-ratio:auto;height:min(62vh,560px)}
+.lv-join{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center}
+.lv-join::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.72)}
+.lv-join>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;max-width:320px}
+.lv-join h3{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em}.lv-join p{font-size:13px;color:#d6d6db;margin-bottom:8px}
+.lv-side button#lvhand.on svg{stroke:#ffcc00}
+@media (min-width:1024px){.lv-player.lv-meet{height:auto;aspect-ratio:16/9}}
+@media (max-width:1023px){.lv-meet ~ .lv-info{display:none}}

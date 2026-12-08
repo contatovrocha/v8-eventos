@@ -1589,7 +1589,8 @@ async function admConfig(box) {
     <label class="check"><input type="checkbox" name="enabled" ${cfg.enabled !== false ? 'checked' : ''}> Enviar e-mails automáticos (intenções e negócios)</label>
     ${field('from', 'Remetente', cfg.from || 'Clube do RØI <onboarding@resend.dev>')}
     <p class="small muted" style="margin-bottom:12px">O envio usa o Resend. Cadastre a chave RESEND_API_KEY nos segredos das Edge Functions do Supabase e verifique seu domínio no Resend.</p>
-    <button class="btn btn-gold btn-block">Salvar</button></form></div>`;
+    <button class="btn btn-gold btn-block">Salvar</button></form></div><div id="dailycfg"></div>`;
+  if (typeof liveKeyCard === 'function') liveKeyCard($('#dailycfg', box));
   $('#sgon', box).onchange = async (e) => { const { error } = await sb.from('platform_settings').update({ value: { enabled: e.target.checked } }).eq('key', 'signup'); if (error) { e.target.checked = !e.target.checked; return toast(errMsg(error), true); } await sb.rpc('log_admin', { p_action: e.target.checked ? 'signup_opened' : 'signup_closed', p_type: 'settings', p_id: 'signup' }); toast(e.target.checked ? 'Cadastro aberto' : 'Cadastro fechado'); };
   const f = $('form', box); f.onsubmit = (e) => { e.preventDefault(); withBtn($('button', f), async () => { const { error } = await sb.from('platform_settings').update({ value: { enabled: f.enabled.checked, from: f.from.value.trim() } }).eq('key', 'email'); if (error) throw error; await sb.rpc('log_admin', { p_action: 'settings_email', p_type: 'settings', p_id: 'email' }); toast('Ajustes salvos'); }); };
 }
