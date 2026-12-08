@@ -1,10 +1,10 @@
 // Service worker: deixa o app instalável e abre a casca sem internet.
 // O Supabase (outro domínio) e as fontes vão sempre direto para a rede.
-const CACHE = 'cdr-net-v18';
+const CACHE = 'cdr-net-v19';
 const IMG = 'cdr-img-v1';
 let trimming = false;
 function trimImages(c) { if (trimming) return; trimming = true; setTimeout(() => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - 400)).map(k => c.delete(k)))).finally(() => { trimming = false; }), 5000); }
-const SHELL = ['./', 'index.html', 'app.css?v=18', 'app.js?v=18', 'publish.js?v=18', 'live.js?v=18', 'ptr.js?v=18', 'vendor/supabase-2.65.0.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'app.css?v=19', 'app.js?v=19', 'publish.js?v=19', 'live.js?v=19', 'ptr.js?v=19', 'vendor/supabase-2.65.0.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'img/hero.jpg', 'sounds/clube-do-roi.mp3', 'sounds/clube-do-roi.m4a'];
 
 self.addEventListener('install', e => {

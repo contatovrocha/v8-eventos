@@ -427,6 +427,7 @@ const ROUTES = {
   membros: () => viewMembers(), u: (id) => viewProfile(id), eu: () => viewMe(),
   negocios: () => viewDeals(), oportunidades: () => viewIntents(), rede: (t) => viewNetwork(t), notificacoes: () => viewNotifications(),
   pesquisa: () => { history.replaceState(null, '', '#/feed'); viewFeed().then(() => surveyPopup(true)); },
+  'editar-perfil': () => { history.replaceState(null, '', '#/eu'); viewMe().then(() => editProfile()); },
   config: () => viewSettings(), eventos: () => viewEvents(), evento: (id) => viewEvent(id), 'meus-eventos': () => viewMyEvents(), admin: (t) => viewAdmin(t),
 };
 async function route() {
@@ -1457,6 +1458,7 @@ async function adminMemberSheet(id) {
     ${m.status === 'pending' && can('users') ? `<div class="f2" style="margin-top:12px"><button class="btn btn-bad" data-a="del">Recusar</button><button class="btn btn-gold" data-a="approve">${I('check')} Aprovar</button></div>` : ''}
     <div class="menu" style="margin-top:12px">
       <a class="it" href="#/u/${id}" data-close>${I('eye')}<span class="grow">Visualizar perfil</span></a>
+      ${can('users') ? `<label class="it" style="cursor:pointer">${I('image')}<span class="grow">${p && p.avatar_url ? 'Trocar foto do membro' : 'Colocar foto do membro'}</span>${c.instagram ? `<a class="small gold" href="${h(igLink(c.instagram))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">ver Instagram</a>` : ''}<input type="file" accept="image/*" hidden data-photo></label>` : ''}
       ${can('users') ? `<button class="it" data-a="edit">${I('edit')}<span class="grow">Editar dados, fotos e empresa</span></button>
       <button class="it" data-a="svc">${I('deal')}<span class="grow">Serviços</span></button><button class="it" data-a="links">${I('link')}<span class="grow">Contatos</span></button>
       ${m.status === 'active' ? `<button class="it" data-a="suspend">${I('lock')}<span class="grow">Suspender</span></button>` : ''}${m.status === 'suspended' ? `<button class="it" data-a="reactivate">${I('check')}<span class="grow">Reativar</span></button>` : ''}
@@ -1465,6 +1467,12 @@ async function adminMemberSheet(id) {
       ${isSuper() && m.role !== 'super_admin' ? `<button class="it" data-a="role">${I('shield')}<span class="grow">Papel e permissões</span><span class="cnt">${m.role === 'admin' ? 'Admin' : 'Membro'}</span></button>` : ''}
       ${can('users') && m.role !== 'super_admin' ? `<button class="it" data-a="del">${I('trash')}<span class="grow" style="color:var(--bad)">Excluir conta</span></button>` : ''}</div>`, (el, close) => {
     $$('[data-close]', el).forEach((a) => a.addEventListener('click', close));
+    const ph = $('[data-photo]', el);
+    if (ph) ph.onchange = async () => { const f = ph.files[0]; if (!f) return; const lab = ph.closest('.it'); lab.style.opacity = '.5';
+      try { const url = await upload(f, 'avatar', id); const { error } = await sb.from('profiles').update({ avatar_url: url }).eq('id', id); if (error) throw error;
+        sb.rpc('log_admin', { p_action: 'avatar_set_by_admin', p_type: 'user', p_id: id, p_data: {} }).then(() => {});
+        S.cache.delete(id); m.avatar_url = url; toast('Foto atualizada'); close(); ADM_MEMBERS = []; if (location.hash.startsWith('#/admin')) route();
+      } catch (e) { lab.style.opacity = ''; toast(errMsg(e), true); } };
     $$('[data-a]', el).forEach((b) => (b.onclick = async () => { const a = b.dataset.a;
       const refresh = () => { ADM_MEMBERS = []; if (location.hash.startsWith('#/admin')) route(); };
       if (a === 'edit') { close(); return editProfile(id); }
