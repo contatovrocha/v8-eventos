@@ -831,3 +831,8 @@ a.gold{text-decoration:underline;text-underline-offset:3px;text-decoration-color
 .nav a.lvon::after{content:"";position:absolute;top:9px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 2px #000;animation:lvpulse 1.4s infinite}
 .nav a.lvon.on::after{left:30px}
 @media (min-width:1024px){.nav a.lvon::after{left:30px;top:12px}}
+/* puxar para atualizar */
+.ptr{position:fixed;top:calc(8px + var(--safe-t));left:50%;z-index:70;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translate(-50%,-50px);opacity:0;pointer-events:none}
+.ptr svg{width:20px;height:20px}
+.ptr.ready{background:#fff}.ptr:not(.ready) svg{opacity:.55}
+.ptr.busy svg{opacity:1;animation:sp .7s linear infinite}
