@@ -77,6 +77,7 @@ async function put(blob, folder, ext, type) {
   const path = `${S.user.id}/${folder}/${Date.now()}-${uid8()}.${ext}`;
   const { error } = await sb.storage.from('media').upload(path, blob, { contentType: type, upsert: false });
   if (error) throw error;
+  if (type === 'image/jpeg') await putThumb(blob, path);
   return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
 }
 const vext = (f) => ((f.name || '').split('.').pop() || (f.type.includes('quicktime') ? 'mov' : f.type.includes('webm') ? 'webm' : 'mp4')).toLowerCase().slice(0, 5);

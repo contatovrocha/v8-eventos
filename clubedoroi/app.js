@@ -90,7 +90,7 @@ const I = (n, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const LOGO = (cls = '') => `<span class="logo ${cls}"><small>CLUBE DO</small><b>RØI</b></span>`;
 
 function av(p, cls = '') {
-  if (p && p.avatar_url) return `<img class="av ${cls}" src="${h(p.avatar_url)}" alt="" loading="lazy">`;
+  if (p && p.avatar_url) return `<img class="av ${cls}" ${IM(p.avatar_url)} alt="" loading="lazy" decoding="async">`;
   return `<div class="av av-ph ${cls}">${h(initials(p && p.full_name))}</div>`;
 }
 const coName = (p) => { const c = one(p && p.companies); return (c && c.name) || ''; };
@@ -123,7 +123,20 @@ async function compressImage(file, max = 1600) {
   const sc = Math.min(1, max / Math.max(img.width, img.height));
   const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return await new Promise((res) => c.toBlob((b) => res(b), 'image/jpeg', 0.86));
+  return await new Promise((res) => c.toBlob((b) => res(b), 'image/jpeg', 0.82));
+}
+/* versões leves das fotos: <pasta>/t/ (320 px, fotos de perfil e logos) e <pasta>/m/ (1080 px, o resto).
+   A original fica intacta; se a versão leve não existir, a imagem cai na original sozinha. */
+const MEDIA_PUB = '/storage/v1/object/public/media/';
+function thumbUrl(u) {
+  u = String(u || ''); if (!u.includes(MEDIA_PUB) || !/\.jpe?g(\?|$)/i.test(u) || /\/(t|m)\/[^/]+$/.test(u.split('?')[0])) return u;
+  const i = u.lastIndexOf('/'); const small = /\/(avatar|logo)\/[^/]+$/.test(u.split('?')[0]);
+  return u.slice(0, i) + (small ? '/t' : '/m') + u.slice(i);
+}
+const IM = (u) => { const t = thumbUrl(u); return t === u ? `src="${h(u)}"` : `src="${h(t)}" data-o="${h(u)}" onerror="this.onerror=null;this.src=this.dataset.o"`; };
+async function putThumb(blob, path) {
+  try { const small = /\/(avatar|logo)\//.test(path); const tb = await compressImage(new File([blob], 'x.jpg', { type: 'image/jpeg' }), small ? 320 : 1080);
+    const i = path.lastIndexOf('/'); await sb.storage.from('media').upload(path.slice(0, i) + (small ? '/t' : '/m') + path.slice(i), tb, { contentType: 'image/jpeg', upsert: true }); } catch (_) {}
 }
 async function upload(file, folder, owner = S.user.id) {
   if (!file) return null;
@@ -135,6 +148,7 @@ async function upload(file, folder, owner = S.user.id) {
   const path = `${owner}/${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
   const { error } = await sb.storage.from('media').upload(path, blob, { contentType: isVideo ? file.type : 'image/jpeg', upsert: false });
   if (error) throw error;
+  if (!isVideo) await putThumb(blob, path);
   return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
 }
 function uploadField(name, label, current, wide = false, accept = 'image/*') {
@@ -246,7 +260,7 @@ async function boot() {
   const inviteFlow = /type=(invite|signup|recovery)/.test(INITIAL_HASH);
   sb.auth.onAuthStateChange((ev, session) => {
     if (ev === 'PASSWORD_RECOVERY') return setPasswordScreen('Crie sua nova senha');
-    if (ev === 'SIGNED_OUT') { S.user = null; S.me = null; authScreen(); }
+    if (ev === 'SIGNED_OUT') { try { Object.keys(localStorage).filter((k) => k.startsWith('cdr-feed-')).forEach((k) => localStorage.removeItem(k)); } catch (_) {} S.user = null; S.me = null; authScreen(); }
   });
   // Link de acesso gerado pela equipe (?th=token&tp=invite|recovery): o app valida direto, sem depender do redirecionamento do Supabase.
   const qs = new URLSearchParams(location.search); const th = qs.get('th');
@@ -434,7 +448,9 @@ async function viewFeed() {
     <div class="seg" style="margin-top:16px"><button data-t="todos" class="${FEED_TAB === 'todos' ? 'on' : ''}">Para você</button><button data-t="seguindo" class="${FEED_TAB === 'seguindo' ? 'on' : ''}">Seguindo</button></div>
     <div id="posts">${spinner()}</div>`);
   $$('.seg button', v).forEach((b) => (b.onclick = () => { FEED_TAB = b.dataset.t; $$('.seg button', v).forEach((x) => x.classList.toggle('on', x === b)); loadPosts(); }));
+  feedFromCache();
   loadBanners(); loadStories(); renderPushCard(); await loadPosts();
+  setTimeout(feedToCache, 1500);
 }
 /* galeria com o banner (capa) de cada membro: passa sozinha, desliza para os lados e abre o perfil */
 function loadMemberBanners(list) {
@@ -444,7 +460,7 @@ function loadMemberBanners(list) {
   ms.sort((a, b) => (b.cover_url ? 1 : 0) - (a.cover_url ? 1 : 0));
   box.innerHTML = `<div class="sec" style="margin-top:22px"><h3>Empresas do clube</h3><a href="#/membros">Ver todos</a></div>
     <div class="carousel mb"><div class="track">${ms.map((p) => { const c = one(p.companies) || {};
-      return `<a class="mslide" href="#/u/${p.id}" aria-label="${h(p.full_name)}">${p.cover_url ? `<img class="bg" src="${h(p.cover_url)}" alt="" loading="lazy">` : `<img class="bg blur" src="${h(p.avatar_url)}" alt="" loading="lazy">`}
+      return `<a class="mslide" href="#/u/${p.id}" aria-label="${h(p.full_name)}">${p.cover_url ? `<img class="bg" ${IM(p.cover_url)} alt="" loading="lazy">` : `<img class="bg blur" ${IM(p.avatar_url)} alt="" loading="lazy">`}
         <div class="cap">${av(p, 'sm')}<span class="grow" style="min-width:0"><b class="ell">${h(c.name || p.full_name)}</b><small class="ell">${h(c.name ? p.full_name : (p.role_title || ''))}${c.segment ? ' · ' + h(c.segment) : ''}</small></span></div></a>`; }).join('')}</div>
     <div class="dots">${ms.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>`;
   autoCarousel($('.track', box), $$('.dots i', box), 3500);
@@ -455,8 +471,8 @@ async function loadBanners() {
   if (!data || !data.length) return (box.innerHTML = '');
   const get = await loadProfiles(data.map((b) => b.profile_id));
   box.innerHTML = `<div class="carousel"><div class="track">${data.map((b) => { const p = get(b.profile_id); const c = one(p.companies) || {};
-    return `<a class="slide" href="${b.profile_id ? '#/u/' + b.profile_id : '#/feed'}">${b.image_url || p.cover_url ? `<img class="bg" src="${h(b.image_url || p.cover_url)}" alt="">` : ''}
-      ${c.logo_url ? `<img class="lg" src="${h(c.logo_url)}" alt="">` : ''}
+    return `<a class="slide" href="${b.profile_id ? '#/u/' + b.profile_id : '#/feed'}">${b.image_url || p.cover_url ? `<img class="bg" ${IM(b.image_url || p.cover_url)} alt="">` : ''}
+      ${c.logo_url ? `<img class="lg" ${IM(c.logo_url)} alt="">` : ''}
       <div class="cap"><span class="badge gold">${h(c.name || 'Membro')}</span><h4 style="margin-top:8px">${h(b.title || c.name || p.full_name)}</h4><div class="small muted">${h(b.tagline || c.tagline || p.full_name)}</div></div></a>`; }).join('')}</div>
     <div class="dots">${data.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>`;
   autoCarousel($('.track', box), $$('.dots i', box));
@@ -522,7 +538,7 @@ function openStories(authors, ai = 0) {
       <div class="sv-bars">${list().map((_, k) => `<i class="${k < si ? 'done' : k === si ? 'cur' : ''}"><b></b></i>`).join('')}</div>
       <div class="sv-head"><a href="#/u/${st.author_id}" class="row grow" style="gap:10px;min-width:0" data-go>${av(p, 'sm')}<span style="min-width:0"><b class="ell" style="display:block;font-size:13.5px">${h(p.full_name)}</b><small class="ell" style="display:block;color:rgba(255,255,255,.75);font-size:11.5px">${ago(st.created_at)}${st.location ? ' · ' + h(st.location) : ''}</small></span></a>
         ${mine ? `<button class="icon-btn" data-del aria-label="Excluir story">${I('trash', 17)}</button>` : ''}<button class="icon-btn" data-x aria-label="Fechar">${I('x', 18)}</button></div>
-      <div class="sv-media">${st.media_type === 'video' ? `<div class="sv-stage"><video src="${h(st.media_url)}"${st.poster_url ? ` poster="${h(st.poster_url)}"` : ''} playsinline autoplay class="${st.overlays ? 'fr' : ''}"${st.overlays && st.overlays.frame ? ` style="transform:translate(${(st.overlays.frame.x || 0) * 100}%,${(st.overlays.frame.y || 0) * 100}%) scale(${st.overlays.frame.s || 1})"` : ''}></video>${storyOverlayHtml(st.overlays)}</div>` : st.media_type === 'image' ? `<img src="${h(st.media_url)}" alt="">` : `<div class="sv-text bg-${h(st.bg || 'noir')}"><p>${h(st.content)}</p></div>`}</div>
+      <div class="sv-media">${st.media_type === 'video' ? `<div class="sv-stage"><video ${IM(st.media_url)}${st.poster_url ? ` poster="${h(st.poster_url)}"` : ''} playsinline autoplay class="${st.overlays ? 'fr' : ''}"${st.overlays && st.overlays.frame ? ` style="transform:translate(${(st.overlays.frame.x || 0) * 100}%,${(st.overlays.frame.y || 0) * 100}%) scale(${st.overlays.frame.s || 1})"` : ''}></video>${storyOverlayHtml(st.overlays)}</div>` : st.media_type === 'image' ? `<img ${IM(st.media_url)} alt="">` : `<div class="sv-text bg-${h(st.bg || 'noir')}"><p>${h(st.content)}</p></div>`}</div>
       ${st.media_type !== 'text' && st.content ? `<div class="sv-cap">${h(st.content)}</div>` : ''}
       <div class="sv-foot">${musicChip(st)}</div>
       <button class="sv-tap l" aria-label="Anterior"></button><button class="sv-tap r" aria-label="Próximo"></button></div>`;
@@ -581,8 +597,20 @@ function storyComposer() {
       }); };
   });
 }
+/* abre o feed na hora com o que apareceu na última visita (neste aparelho) e atualiza por trás */
+const FEED_KEY = () => 'cdr-feed-' + S.user.id;
+function feedFromCache() {
+  if (FEED_TAB !== 'todos') return;
+  try { const c = JSON.parse(localStorage.getItem(FEED_KEY()) || 'null'); if (!c || Date.now() - c.at > 7 * 864e5) return;
+    ['posts', 'stories', 'banners', 'mbanners'].forEach((k) => { const el = $('#' + k); if (el && c[k]) { el.innerHTML = c[k]; el.dataset.cached = '1'; } }); } catch (_) {}
+}
+function feedToCache() {
+  if (FEED_TAB !== 'todos' || !$('#posts') || $('#posts .spin')) return;
+  try { const c = { at: Date.now() }; ['posts', 'stories', 'banners', 'mbanners'].forEach((k) => { const el = $('#' + k); c[k] = el ? el.innerHTML : ''; });
+    const j = JSON.stringify(c); if (j.length < 1500000) localStorage.setItem(FEED_KEY(), j); } catch (_) {}
+}
 async function loadPosts() {
-  const box = $('#posts'); box.innerHTML = spinner();
+  const box = $('#posts'); if (!box.dataset.cached || FEED_TAB !== 'todos') box.innerHTML = spinner(); delete box.dataset.cached;
   let q = sb.from('social_posts').select('*').order('created_at', { ascending: false }).limit(40);
   if (FEED_TAB === 'seguindo') q = q.in('author_id', [...S.following, S.user.id]);
   const { data, error } = await q; if (error) throw error;
@@ -607,8 +635,8 @@ const KIND = { post: '', conquista: 'Conquista', novidade: 'Novidade', projeto: 
 const ASPECT = { '1:1': '1 / 1', '4:5': '4 / 5', '1.91:1': '1.91 / 1', '9:16': '9 / 16' };
 function mediaItemHtml(m, i) {
   const fr = m.frame || {}; const tf = fr.s ? ` style="transform:translate(${(fr.x || 0) * 100}%,${(fr.y || 0) * 100}%) scale(${fr.s})"` : '';
-  if (m.type === 'video') return `<div class="mi"><video src="${h(m.url)}"${m.poster ? ` poster="${h(m.poster)}"` : ''} playsinline preload="metadata" muted loop data-start="${Number(m.start) || 0}" data-end="${Number(m.end) || 0}"${tf}></video><button class="vsound" aria-label="Ativar som">${I('volume', 16)}</button></div>`;
-  return `<div class="mi"><img src="${h(m.url)}" loading="${i ? 'lazy' : 'eager'}" alt=""></div>`;
+  if (m.type === 'video') return `<div class="mi"><video ${IM(m.url)}${m.poster ? ` poster="${h(m.poster)}"` : ''} playsinline preload="metadata" muted loop data-start="${Number(m.start) || 0}" data-end="${Number(m.end) || 0}"${tf}></video><button class="vsound" aria-label="Ativar som">${I('volume', 16)}</button></div>`;
+  return `<div class="mi"><img ${IM(m.url)} loading="${i ? 'lazy' : 'eager'}" alt=""></div>`;
 }
 function mediaHtml(p) {
   const list = Array.isArray(p.media) && p.media.length ? p.media : p.media_url ? [{ url: p.media_url, type: p.media_type === 'video' ? 'video' : 'image' }] : [];
@@ -785,10 +813,10 @@ async function viewProfile(id) {
     <div class="dtop"><button class="pill" onclick="history.length>1?history.back():go('#/feed')">${I('back')} Voltar</button>
       <div class="pills">${c.segment ? `<span class="pill">${h(c.segment)}</span>` : ''}${p.city ? `<span class="pill">${I('pin')}${h(p.city.split('/')[0])}</span>` : ''}
         ${mine ? `<a class="icon-btn" style="width:34px;height:34px" href="#/eu" aria-label="Meu painel">${I('gear', 16)}</a>` : ''}${can('users') && !mine ? `<button class="icon-btn" style="width:34px;height:34px" id="adm" aria-label="Administrar membro">${I('shield', 16)}</button>` : ''}</div></div>
-    <div class="cover">${p.cover_url ? `<img src="${h(p.cover_url)}" alt="">` : ''}</div>
+    <div class="cover">${p.cover_url ? `<img ${IM(p.cover_url)} alt="">` : ''}</div>
     <div class="pf-head">
-      <div class="row" style="align-items:flex-end;justify-content:space-between"><button class="pf-ring ${storyState(id) || 'none'}" id="pfst" aria-label="${storyState(id) ? 'Ver stories' : 'Foto de perfil'}">${p.avatar_url ? `<img class="pf-av" src="${h(p.avatar_url)}" alt="">` : `<div class="pf-av av-ph" style="display:grid;place-items:center;font-size:26px">${h(initials(p.full_name))}</div>`}${mine ? `<i class="plusb">${I('plus', 12)}</i>` : ''}</button>
-        ${c.logo_url ? `<img src="${h(c.logo_url)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;margin-bottom:6px" alt="">` : ''}</div>
+      <div class="row" style="align-items:flex-end;justify-content:space-between"><button class="pf-ring ${storyState(id) || 'none'}" id="pfst" aria-label="${storyState(id) ? 'Ver stories' : 'Foto de perfil'}">${p.avatar_url ? `<img class="pf-av" ${IM(p.avatar_url)} alt="">` : `<div class="pf-av av-ph" style="display:grid;place-items:center;font-size:26px">${h(initials(p.full_name))}</div>`}${mine ? `<i class="plusb">${I('plus', 12)}</i>` : ''}</button>
+        ${c.logo_url ? `<img ${IM(c.logo_url)} style="width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;margin-bottom:6px" alt="">` : ''}</div>
       <div class="pf-name">${h(p.full_name)}</div>
       <div class="pf-sub">${[p.role_title, c.name].filter(Boolean).map(h).join(' · ')}</div>
       ${p.city ? `<div class="pf-sub row" style="gap:4px">${I('pin', 14)}${h(p.city)}</div>` : ''}
@@ -814,13 +842,13 @@ async function viewProfile(id) {
           ${m.volume !== undefined && Number(m.referral) ? `<div><b>${compact(m.referral)}</b><small>Via indicação</small></div>` : ''}</div></div>
       ${m.history_public ? `<div id="hist"></div>` : ''}` : ''}
 
-    ${c.name || c.description ? `<div class="sec"><h3>Empresa</h3></div><div class="card"><div class="company">${c.logo_url ? `<img class="lg" src="${h(c.logo_url)}" alt="">` : `<div class="lg av-ph" style="display:grid;place-items:center;background:var(--card2)">${h(initials(c.name))}</div>`}
+    ${c.name || c.description ? `<div class="sec"><h3>Empresa</h3></div><div class="card"><div class="company">${c.logo_url ? `<img class="lg" ${IM(c.logo_url)} alt="">` : `<div class="lg av-ph" style="display:grid;place-items:center;background:var(--card2)">${h(initials(c.name))}</div>`}
       <div class="grow"><b>${h(c.name)}</b>${c.segment ? `<div class="small muted">${h(c.segment)}</div>` : ''}${c.tagline ? `<div class="small gold" style="margin-top:4px">${h(c.tagline)}</div>` : ''}</div></div>
       ${c.description ? `<p style="margin-top:12px;white-space:pre-wrap" class="small">${h(c.description)}</p>` : ''}${c.address ? `<div class="small muted row" style="gap:6px;margin-top:10px">${I('pin', 14)}${h(c.address)}</div>` : ''}
       ${companyLinks.length ? `<div class="links" style="margin-top:12px">${companyLinks.map(([k, val]) => `<a class="lnk" href="${h(LINK_META[k][2](val))}" target="_blank" rel="noopener">${I(LINK_META[k][0])}<span class="ell">${h(LINK_META[k][1])}</span></a>`).join('')}</div>` : ''}</div>` : ''}
 
     ${(services.data || []).length || mine ? `<div class="sec"><h3>Serviços</h3>${mine ? '<button onclick="serviceForm()">+ Adicionar</button>' : ''}</div>
-      ${(services.data || []).length ? `<div class="hscroll">${services.data.map((s) => `<button class="svc" data-svc="${s.id}"><div class="im">${s.image_url ? `<img src="${h(s.image_url)}" alt="" loading="lazy">` : I('deal', 28)}</div><div class="tx"><b class="ell">${h(s.title)}</b><span>${h(s.description)}</span></div></button>`).join('')}</div>` : '<p class="muted small">Adicione os serviços que sua empresa oferece.</p>'}` : ''}
+      ${(services.data || []).length ? `<div class="hscroll">${services.data.map((s) => `<button class="svc" data-svc="${s.id}"><div class="im">${s.image_url ? `<img ${IM(s.image_url)} alt="" loading="lazy">` : I('deal', 28)}</div><div class="tx"><b class="ell">${h(s.title)}</b><span>${h(s.description)}</span></div></button>`).join('')}</div>` : '<p class="muted small">Adicione os serviços que sua empresa oferece.</p>'}` : ''}
 
     ${visLinks.length ? `<div class="sec"><h3>Contato</h3></div><div class="links">${visLinks.map((l) => { const meta = LINK_META[l.kind]; return `<a class="lnk" href="${h(meta[2](l.value))}" target="_blank" rel="noopener" style="${l.visible ? '' : 'opacity:.5'}">${I(meta[0])}<span class="ell">${h(l.label || meta[1])}</span></a>`; }).join('')}</div>` : ''}
 
@@ -872,7 +900,7 @@ async function peopleSheet(uid, kind) {
   $$('[data-close]', s.el).forEach((a) => a.addEventListener('click', s.close));
 }
 function serviceModal(s, mine) {
-  sheet(`${s.image_url ? `<img src="${h(s.image_url)}" style="width:100%;border-radius:16px;aspect-ratio:16/10;object-fit:cover;margin-bottom:14px" alt="">` : ''}<h2>${h(s.title)}</h2>
+  sheet(`${s.image_url ? `<img ${IM(s.image_url)} style="width:100%;border-radius:16px;aspect-ratio:16/10;object-fit:cover;margin-bottom:14px" alt="">` : ''}<h2>${h(s.title)}</h2>
     ${s.description ? `<p style="white-space:pre-wrap">${h(s.description)}</p>` : ''}
     ${s.differentials ? `<div class="sec"><h3 style="font-size:18px">Diferenciais</h3></div><p class="muted" style="white-space:pre-wrap">${h(s.differentials)}</p>` : ''}
     <div style="display:grid;gap:8px;margin-top:18px">${s.link ? `<a class="btn btn-gold" href="${h(safeUrl(s.link))}" target="_blank" rel="noopener">${I('link')} Saiba mais</a>` : ''}
@@ -1184,7 +1212,7 @@ async function fetchEvents() {
 const evDay = (e) => new Date(e.starts_at).toLocaleDateString('sv-SE');
 function evCard(e) {
   const d = new Date(e.starts_at); const free = !Number(e.price);
-  return `<a class="ev" href="#/evento/${e.id}"><div class="im">${e.cover_url ? `<img src="${h(e.cover_url)}" alt="" loading="lazy">` : ''}
+  return `<a class="ev" href="#/evento/${e.id}"><div class="im">${e.cover_url ? `<img ${IM(e.cover_url)} alt="" loading="lazy">` : ''}
     <div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</span></div>
     <div class="tags">${e.status === 'cancelled' ? '<span class="badge bad">Cancelado</span>' : ''}${e.status === 'draft' ? '<span class="badge">Rascunho</span>' : ''}${e.status === 'suspended' ? '<span class="badge bad">Suspenso</span>' : ''}${e.pinned ? `<span class="badge gold">${I('star', 11)}</span>` : ''}<span class="badge ${free ? 'ok' : 'gold'}">${free ? 'Gratuito' : money(e.price)}</span></div></div>
     <div class="tx"><h4>${h(e.title)}</h4><div class="meta"><span>${I('clock', 13)} ${ftime(e.starts_at)}</span><span>${e.mode === 'online' ? 'Online' : h((e.address || 'Presencial').split(',')[0])}</span><span>por ${h(e.organizer_name || e.org.full_name)}</span></div>
@@ -1203,7 +1231,7 @@ function calendar(events) {
   const today = new Date().toLocaleDateString('sv-SE'); let cells = '';
   for (let i = 0; i < startPad; i++) { const d = new Date(y, mo, i - startPad + 1); cells += `<div class="d out">${d.getDate()}</div>`; }
   for (let d = 1; d <= days; d++) { const k = new Date(y, mo, d).toLocaleDateString('sv-SE'); const evs = byDay.get(k);
-    cells += evs ? `<button class="d has ${EV_DAY === k ? 'sel' : ''}" data-day="${k}">${evs[0].cover_url ? `<img src="${h(evs[0].cover_url)}" alt="">` : `<span class="ph">${d}</span>`}${evs.length > 1 ? `<span class="n">${evs.length}</span>` : ''}</button>`
+    cells += evs ? `<button class="d has ${EV_DAY === k ? 'sel' : ''}" data-day="${k}">${evs[0].cover_url ? `<img ${IM(evs[0].cover_url)} alt="">` : `<span class="ph">${d}</span>`}${evs.length > 1 ? `<span class="n">${evs.length}</span>` : ''}</button>`
       : `<div class="d ${k === today ? 'today' : ''}">${String(d).padStart(2, '0')}</div>`; }
   const tail = (7 - ((startPad + days) % 7)) % 7; for (let i = 1; i <= tail; i++) cells += `<div class="d out">${String(i).padStart(2, '0')}</div>`;
   return `<div class="cal"><div class="ch"><b>${first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><div class="row" style="gap:0"><button data-m="-1">${I('back')}</button><button data-m="1">${I('next')}</button></div></div>
@@ -1231,7 +1259,7 @@ async function viewEvents() {
     <h1 class="hd xl" style="margin:6px 0 8px">${nextEv ? `${new Date(nextEv.starts_at).getDate()} ${new Date(nextEv.starts_at).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '').toUpperCase()}` : 'Eventos'}</h1>
     <p class="muted small">Encontros, conexões e oportunidades que movimentam nossa comunidade.</p>
     <button class="btn btn-line btn-block" style="margin:16px 0 4px" onclick="eventForm()">${I('plus')} Adicionar evento</button>
-    ${featured.length ? `<div class="sec"><h3>Em destaque</h3></div><div class="carousel"><div class="track">${featured.map((e) => `<a class="slide tall" href="#/evento/${e.id}">${e.cover_url ? `<img class="bg" src="${h(e.cover_url)}" alt="">` : ''}<div class="tl"><span class="badge gold">${ftime(e.starts_at)}</span><span class="badge gold">${e.mode === 'online' ? 'Online' : 'Presencial'}</span></div><div class="cap"><span class="eyebrow" style="color:#d1d1d6">${fdate(e.starts_at, { weekday: 'long', day: '2-digit', month: 'short' })}</span><h4 style="margin-top:8px">${h(e.title)}</h4><div class="small muted" style="margin-top:6px">${h(e.organizer_name || e.org.full_name)}</div></div></a>`).join('')}</div><div class="dots">${featured.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>` : ''}
+    ${featured.length ? `<div class="sec"><h3>Em destaque</h3></div><div class="carousel"><div class="track">${featured.map((e) => `<a class="slide tall" href="#/evento/${e.id}">${e.cover_url ? `<img class="bg" ${IM(e.cover_url)} alt="">` : ''}<div class="tl"><span class="badge gold">${ftime(e.starts_at)}</span><span class="badge gold">${e.mode === 'online' ? 'Online' : 'Presencial'}</span></div><div class="cap"><span class="eyebrow" style="color:#d1d1d6">${fdate(e.starts_at, { weekday: 'long', day: '2-digit', month: 'short' })}</span><h4 style="margin-top:8px">${h(e.title)}</h4><div class="small muted" style="margin-top:6px">${h(e.organizer_name || e.org.full_name)}</div></div></a>`).join('')}</div><div class="dots">${featured.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>` : ''}
     <div id="cal" style="margin-top:18px"></div>
     <div class="chips" style="margin-top:16px">${Object.entries(filters).map(([k, t]) => `<button class="chip ${EV_F === k ? 'on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
     <div id="evl"></div>`;
@@ -1252,7 +1280,7 @@ async function viewEvent(id) {
     <div class="dtop"><button class="pill" onclick="history.length>1?history.back():go('#/eventos')">${I('back')} Voltar</button>
       <div class="pills">${cat ? `<span class="pill">${h(cat.name)}</span>` : ''}<span class="pill">${ftime(e.starts_at)}</span><span class="pill">${free ? 'Gratuito' : money(e.price)}</span>
         ${owner || can('events') ? `<button class="icon-btn" style="width:34px;height:34px" id="emenu" aria-label="Opções do evento">${I('more', 16)}</button>` : ''}</div></div>
-    <div class="cover" style="height:auto;aspect-ratio:16/11">${e.cover_url ? `<img src="${h(e.cover_url)}" alt="">` : ''}
+    <div class="cover" style="height:auto;aspect-ratio:16/11">${e.cover_url ? `<img ${IM(e.cover_url)} alt="">` : ''}
       ${e.status === 'published' && e.signup_url ? `<a class="btn btn-play corner" href="${h(safeUrl(e.signup_url))}" target="_blank" rel="noopener"><i>${I('ticket')}</i>Inscrição</a>` : ''}</div>
     <div style="position:relative;margin-top:20px;z-index:2">
       <div class="row" style="gap:6px;flex-wrap:wrap"><span class="badge">${e.mode === 'online' ? 'Online' : 'Presencial'}</span>
@@ -1272,7 +1300,7 @@ async function viewEvent(id) {
       ${e.extra_info ? `<div class="sec"><h3>Informações</h3></div><p class="muted" style="white-space:pre-wrap">${h(e.extra_info)}</p>` : ''}
       ${e.contact ? `<div class="sec"><h3>Contato</h3></div><p class="muted">${h(e.contact)}</p>` : ''}
       <div class="sec"><h3>Quem vai</h3><span class="small muted">${e.interested} interessado${e.interested === 1 ? '' : 's'}</span></div>
-      ${pub.length ? `<div class="cast">${pub.map((i) => { const pp = get(i.user_id); return `<a href="#/u/${i.user_id}"><div class="ph">${pp.avatar_url ? `<img src="${h(pp.avatar_url)}" alt="" loading="lazy">` : h(initials(pp.full_name))}</div><b class="ell">${h(pp.full_name || '')}</b><span class="ell">${h(coName(pp))}</span></a>`; }).join('')}</div>` : '<p class="muted small">Seja o primeiro.</p>'}
+      ${pub.length ? `<div class="cast">${pub.map((i) => { const pp = get(i.user_id); return `<a href="#/u/${i.user_id}"><div class="ph">${pp.avatar_url ? `<img ${IM(pp.avatar_url)} alt="" loading="lazy">` : h(initials(pp.full_name))}</div><b class="ell">${h(pp.full_name || '')}</b><span class="ell">${h(coName(pp))}</span></a>`; }).join('')}</div>` : '<p class="muted small">Seja o primeiro.</p>'}
     </div>`;
   readMore($('#edesc'), $('#edescMore'));
   const link = APP_URL + '#/evento/' + id;
@@ -1506,7 +1534,7 @@ async function admBanners(box) {
   const { data, error } = await sb.from('banners').select('*').order('position'); if (error) throw error;
   const get = await loadProfiles(data.map((b) => b.profile_id));
   box.innerHTML = `<button class="btn btn-gold btn-block" id="nb">${I('plus')} Adicionar banner</button>
-    ${data.length ? data.map((b, i) => `<div class="card" style="margin-top:10px;padding:10px"><div class="row">${b.image_url ? `<img src="${h(b.image_url)}" style="width:86px;height:56px;border-radius:10px;object-fit:cover" alt="">` : `<div style="width:86px;height:56px;border-radius:10px;background:var(--card2)"></div>`}
+    ${data.length ? data.map((b, i) => `<div class="card" style="margin-top:10px;padding:10px"><div class="row">${b.image_url ? `<img ${IM(b.image_url)} style="width:86px;height:56px;border-radius:10px;object-fit:cover" alt="">` : `<div style="width:86px;height:56px;border-radius:10px;background:var(--card2)"></div>`}
       <div class="grow"><b class="small ell" style="display:block">${h(b.title || coName(get(b.profile_id)) || 'Banner')}</b><span class="small muted ell" style="display:block">${h(get(b.profile_id).full_name || '')}</span>
       <div class="row" style="gap:4px;margin-top:4px"><span class="badge ${b.active ? 'ok' : ''}">${b.active ? 'Ativo' : 'Inativo'}</span>${b.featured ? '<span class="badge gold">Destaque</span>' : ''}</div></div>
       <div style="display:grid;gap:4px"><button class="icon-btn" style="width:32px;height:32px" data-up="${i}" ${i ? '' : 'disabled'}>${I('up', 15)}</button><button class="icon-btn" style="width:32px;height:32px" data-dn="${i}" ${i < data.length - 1 ? '' : 'disabled'}>${I('down', 15)}</button></div>
@@ -1566,7 +1594,7 @@ async function admDeals(box) {
 async function admEvents(box) {
   const { events, cats } = await fetchEvents();
   box.innerHTML = `<div class="sec" style="margin-top:4px"><h3>Categorias</h3></div><div class="chips" style="flex-wrap:wrap">${cats.map((c) => `<span class="chip" style="display:inline-flex;align-items:center;gap:6px">${h(c.name)}<button data-dc="${c.id}" style="color:var(--bad)">${I('x', 13)}</button></span>`).join('')}<button class="chip" id="nc">+ Nova</button></div>
-    <div class="sec"><h3>Todos os eventos</h3></div>${events.length ? events.map((e) => `<div class="row" style="margin-top:10px">${e.cover_url ? `<img src="${h(e.cover_url)}" style="width:56px;height:56px;border-radius:12px;object-fit:cover" alt="">` : `<div style="width:56px;height:56px;border-radius:12px;background:var(--card2)"></div>`}
+    <div class="sec"><h3>Todos os eventos</h3></div>${events.length ? events.map((e) => `<div class="row" style="margin-top:10px">${e.cover_url ? `<img ${IM(e.cover_url)} style="width:56px;height:56px;border-radius:12px;object-fit:cover" alt="">` : `<div style="width:56px;height:56px;border-radius:12px;background:var(--card2)"></div>`}
       <a class="grow" href="#/evento/${e.id}"><b class="small ell" style="display:block">${h(e.title)}</b><span class="small muted">${fdate(e.starts_at)} · ${h(e.org.full_name)} · ${e.interested} int.</span>
       <div class="row" style="gap:4px;margin-top:3px"><span class="badge ${e.status === 'published' ? 'ok' : e.status === 'draft' ? '' : 'bad'}">${{ published: 'Publicado', draft: 'Rascunho', cancelled: 'Cancelado', suspended: 'Suspenso' }[e.status]}</span>${e.featured ? '<span class="badge gold">Destaque</span>' : ''}${e.pinned ? '<span class="badge gold">Fixado</span>' : ''}</div></a>
       <button class="icon-btn" style="width:36px;height:36px" data-em="${e.id}">${I('more', 16)}</button></div>`).join('') : empty('cal', 'Nenhum evento.')}`;

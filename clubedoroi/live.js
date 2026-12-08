@@ -69,14 +69,14 @@ async function viewLive(tab) {
   draw();
 }
 function liveCard(l, rank) {
-  return `<a class="lv-gi" href="#/live-ver/${l.id}"><img src="${h(liveCover(l))}" alt="" loading="lazy">
+  return `<a class="lv-gi" href="#/live-ver/${l.id}"><img ${IM(liveCover(l))} alt="" loading="lazy">
     <div class="tp">${rank ? `<span class="rk">${rank}</span>` : '<span></span>'}${l.status === 'live' ? `<span class="lv-onair sm">${isMeet(l) ? 'ENCONTRO' : 'AO VIVO'}</span>` : l.category ? `<span class="du">${h(l.category)}</span>` : ''}</div>
     <div class="bt"><b>${h(l.title)}</b><small class="ell" style="display:block;color:#cfcfd4;margin-top:3px">${h(hostName(l))}</small>
       <small class="st"><span>${I('eye')} ${nfmt(l.views)}</span><span>${I('heart')} ${nfmt(l.likes)}</span><span>${I('msg')} ${nfmt(l.comments)}</span></small></div></a>`;
 }
 function liveTabNow(box, all, now) {
   const next = all.filter((l) => l.status === 'scheduled').sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
-  const big = (l) => `<a class="lv-big" href="#/live-ver/${l.id}"><img src="${h(liveCover(l))}" alt="">
+  const big = (l) => `<a class="lv-big" href="#/live-ver/${l.id}"><img ${IM(liveCover(l))} alt="">
     <div class="tl"><span class="lv-onair">● ${isMeet(l) ? 'ENCONTRO AO VIVO' : 'AO VIVO'}</span><span class="lv-views" data-watch="${l.id}">${I('eye')} ${nfmt(l.views)}</span></div>
     <div class="cap"><div class="lv-host"><span class="lv-ring">${av(l.host, 'sm')}</span><div class="grow" style="min-width:0"><b class="ell">${h(hostName(l))}</b>${l.category ? `<small>${h(l.category)}</small>` : ''}</div></div>
       <h2>${h(l.title)}</h2>
