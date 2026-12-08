@@ -1,10 +1,10 @@
 // Service worker: deixa o app instalável e abre a casca sem internet.
 // O Supabase (outro domínio) e as fontes vão sempre direto para a rede.
-const CACHE = 'cdr-net-v17';
+const CACHE = 'cdr-net-v18';
 const IMG = 'cdr-img-v1';
 let trimming = false;
 function trimImages(c) { if (trimming) return; trimming = true; setTimeout(() => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - 400)).map(k => c.delete(k)))).finally(() => { trimming = false; }), 5000); }
-const SHELL = ['./', 'index.html', 'app.css?v=17', 'app.js?v=17', 'publish.js?v=17', 'live.js?v=17', 'ptr.js?v=17', 'vendor/supabase-2.65.0.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'app.css?v=18', 'app.js?v=18', 'publish.js?v=18', 'live.js?v=18', 'ptr.js?v=18', 'vendor/supabase-2.65.0.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'img/hero.jpg', 'sounds/clube-do-roi.mp3', 'sounds/clube-do-roi.m4a'];
 
 self.addEventListener('install', e => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); return r; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); return r; })
       .catch(() => caches.match('index.html')));
     return;
   }
