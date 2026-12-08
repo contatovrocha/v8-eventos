@@ -220,11 +220,12 @@ function shell(title, body, opts = {}) {
     <nav class="nav">
       <a class="nav-logo dk" href="#/feed" aria-label="Início">${LOGO()}</a>
       ${tab('feed', 'home', 'Início', ['feed', 'post'])}
-      ${tab('membros', 'users', 'Membros', ['membros'])}
+      ${tab('live', 'live', 'Live', ['live', 'live-ver'])}
       <a class="plus" href="#/novo" onclick="event.preventDefault();composer()" aria-label="Publicar">${I('plus')}<span class="dk">Publicar</span></a>
       ${tab('eventos', 'cal', 'Eventos', ['eventos', 'evento', 'meus-eventos'])}
       ${tab('eu', 'user', 'Perfil', ['eu', 'u'])}
       <div class="nav-sep dk"></div>
+      <a href="#/membros" class="dk ${r === 'membros' ? 'on' : ''}">${I('users')}<span>Membros</span></a>
       <a href="#/negocios" class="dk ${r === 'negocios' ? 'on' : ''}">${I('chart')}<span>Negócios</span></a>
       <a href="#/oportunidades" class="dk ${r === 'oportunidades' ? 'on' : ''}">${I('target')}<span>Oportunidades</span></a>
       <a href="#/rede" class="dk ${r === 'rede' ? 'on' : ''}">${I('users')}<span>Conexões</span></a>
@@ -996,6 +997,7 @@ async function viewMe() {
       <button class="it" onclick="manageLinks()">${I('link')}<span class="grow">Central de contatos</span>${I('next', 16)}</button>
       ${it('#/negocios', 'chart', 'Negócios gerados', dealsP.count)}
       ${it('#/oportunidades', 'target', 'Minhas oportunidades', intents.count)}
+      ${it('#/membros', 'users', 'Membros do clube')}
       ${it('#/rede', 'users', 'Conexões e seguidores', pend.count)}
       ${it('#/meus-eventos', 'cal', 'Meus eventos')}
       ${it('#/notificacoes', 'bell', 'Notificações', S.unread)}
