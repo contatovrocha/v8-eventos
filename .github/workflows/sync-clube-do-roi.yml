@@ -1,0 +1,46 @@
+name: Sincronizar Clube do RØI
+
+# Copia o app do repositório contatovrocha/clube-do-roi (fonte oficial)
+# para a pasta clubedoroi/ deste site. Não edite clubedoroi/ aqui:
+# a cópia sobrescreve tudo com o conteúdo de lá.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-clube-do-roi
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Baixar clube-do-roi
+        run: git clone --depth 1 https://github.com/contatovrocha/clube-do-roi.git "$RUNNER_TEMP/cdr"
+
+      - name: Copiar para clubedoroi/
+        run: |
+          rsync -a --delete --exclude .git --exclude .github "$RUNNER_TEMP/cdr/" clubedoroi/
+          git status --short clubedoroi
+
+      - name: Publicar se mudou
+        run: |
+          if [ -z "$(git status --porcelain clubedoroi)" ]; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          SRC=$(git -C "$RUNNER_TEMP/cdr" log -1 --format='%h %s')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A clubedoroi
+          git commit -m "Clube do RØI: sincronizado de clube-do-roi ($SRC)"
+          git push origin HEAD:main
