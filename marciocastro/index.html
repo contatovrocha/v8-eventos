@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Próximo Nível Podcast · Peça sua entrevista com Márcio Castro</title>
+<meta name="description" content="Empresários, investidores e mentores: aplique para ser entrevistado no Próximo Nível Podcast, com Márcio Castro.">
+<meta property="og:title" content="O Próximo Nível Podcast · com Márcio Castro">
+<meta property="og:description" content="Entrevistas que transformam trajetória em autoridade e venda. Aplique para ser entrevistado.">
+<meta property="og:image" content="https://eventos.v8.ia.br/marciocastro/img/marcio-sm.webp">
+<meta name="theme-color" content="#1a120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/marcio.webp">
+<style>
+:root{
+  --bg:#1a120b; --bg2:#140d08; --card:#2a1d12; --card2:#33241a; --ln:rgba(255,228,212,.12);
+  --ink:#ffe6d8; --mu:#b39c8c; --mu2:#7d6a5c;
+  --cu:#c9875a; --cu2:#e3aa7f; --cu3:#8f5531;
+  --f:'Archivo',system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,72px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.h{font-family:var(--f);font-stretch:62%;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;color:var(--ink);text-wrap:balance}
+.eyebrow{font-size:13px;color:var(--cu2);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:linear-gradient(180deg,var(--cu2),var(--cu));color:#1a0f07;font:600 15px/1 var(--f);cursor:pointer;text-decoration:none;box-shadow:0 14px 40px -16px rgba(201,135,90,.8);transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn svg{width:14px;height:14px}
+.lnk{font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,230,216,.45);background:none;border:0;color:var(--ink);cursor:pointer}
+.lnk:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--cu2);outline-offset:3px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:30;background:rgba(26,18,11,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.nav .logo{height:46px;width:auto;border-radius:6px}
+.nav nav{display:flex;gap:30px;font-size:14px}
+.nav nav a{text-decoration:none;color:#e9d3c5}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;font-size:14px;padding:0 20px}
+
+/* HERO */
+.hero{padding:clamp(36px,4.5vw,64px) 0 clamp(60px,8vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,4.9vw,76px)}
+@media (min-width:601px){.hero .txt{order:-1}}
+.hero .sub{margin-top:26px;max-width:470px;font-size:17px;color:#ecd6c8}
+.hero .ctas{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;list-style:none;font-size:14px;color:var(--mu)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:17px;height:17px;color:var(--cu2);flex:none}
+.frame{position:relative;padding:16px;border-radius:22px;background:linear-gradient(180deg,#2b1e13 0%,#2b1e13 62%,var(--cu) 100%);box-shadow:0 40px 90px -30px rgba(201,135,90,.55)}
+.frame .ph{position:relative;aspect-ratio:4/4.4;max-height:66vh;width:100%;border-radius:12px;overflow:hidden}
+.frame .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.frame .tag{position:absolute;left:36px;bottom:34px;right:36px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.frame .tag b{font:700 28px/.95 var(--f);font-stretch:62%;text-transform:uppercase;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.frame .tag span{font-size:12.5px;color:#fff;opacity:.9;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.frame .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,9,5,.75),transparent 40%)}
+.frame .tag{z-index:2}
+
+/* SEÇÕES */
+section{position:relative}
+.sec{padding:clamp(70px,9vw,130px) 0}
+.sec h2{font-size:clamp(40px,5vw,68px)}
+.lead{margin-top:18px;max-width:520px;font-size:17px;color:#ecd6c8}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,72px);align-items:start}
+.about p+p{margin-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.pillars div{border-top:1px solid var(--ln);padding-top:18px}
+.pillars b{display:block;font:700 26px/.95 var(--f);font-stretch:62%;text-transform:uppercase;color:var(--cu2)}
+.pillars span{display:block;margin-top:10px;font-size:14px;color:var(--mu);line-height:1.5}
+.host{border-radius:18px;overflow:hidden;background:var(--card)}
+.host img{width:100%;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 16%}
+.host .t{padding:22px 24px 26px}
+.host h3{font-size:19px;font-weight:600}
+.host p{margin-top:8px;font-size:14.5px;color:var(--mu)}
+
+.cases{overflow:hidden}
+.cases::before{content:"";position:absolute;right:-10%;bottom:-10%;width:70%;height:70%;background:radial-gradient(ellipse at 70% 70%,rgba(201,135,90,.55),transparent 65%);pointer-events:none}
+.cards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.case{border-radius:18px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.case iframe{display:block;width:100%;height:560px;border:0;background:#0d0805}
+.case .t{padding:20px 22px 24px}
+.case h3{font-size:19px;font-weight:600}
+.case p{margin-top:6px;font-size:14px;color:var(--mu)}
+.case a{display:inline-block;margin-top:12px;font-size:14px;text-underline-offset:4px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px;counter-reset:s}
+.step{border-radius:18px;background:var(--card);padding:26px 24px 28px;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);display:block;font:700 44px/1 var(--f);font-stretch:62%;color:var(--cu2)}
+.step h3{margin-top:22px;font-size:19px;font-weight:600}
+.step p{margin-top:8px;font-size:14.5px;color:var(--mu)}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,72px)}
+.faq .pic{margin-top:36px;border-radius:18px;overflow:hidden;max-width:480px}
+.faq .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%}
+details{border-bottom:1px solid var(--ln);padding:22px 0}
+details:first-child{padding-top:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:18px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--cu2);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;font-size:15.5px;color:#dcc5b6;max-width:560px}
+
+.final{background:var(--bg2);padding:clamp(60px,8vw,110px) 0 0;overflow:hidden}
+.final .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.final p{margin-top:12px;font-size:17px;color:#ecd6c8}
+.word{margin-top:clamp(30px,5vw,60px);font:800 clamp(64px,13.2vw,190px)/.82 var(--f);font-stretch:62%;text-transform:uppercase;white-space:nowrap;background:linear-gradient(90deg,var(--ink) 0%,#f0c8a8 45%,var(--cu) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+footer{background:var(--bg2);border-top:1px solid var(--ln)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:32px;font-size:13px;color:var(--mu2)}
+
+.v2{background:var(--bg2);padding:34px 0 30px;border-top:1px solid var(--ln)}
+.v2b{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.v2b:hover{border-color:var(--cu2)}
+/* barra fixa no celular */
+.bar{display:none}
+
+/* FORM */
+.modal{position:fixed;inset:0;z-index:60;display:none;background:rgba(10,6,3,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-y:auto;overscroll-behavior:contain}
+.modal.open{display:block;animation:fd .3s ease}
+@keyframes fd{from{opacity:0}}
+.panel{position:relative;width:min(720px,calc(100% - 24px));margin:4vh auto;background:var(--bg);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:radial-gradient(ellipse at 50% 120%,rgba(201,135,90,.35),transparent 70%);pointer-events:none}
+.pin{position:relative;padding:28px clamp(20px,5vw,44px) 34px}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.ptop img{height:44px;border-radius:6px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.panel h3{font-size:clamp(34px,4.4vw,50px)}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 26px}
+.prog span{display:block;padding-top:10px;border-top:2px solid var(--ln);font-size:13px;color:var(--mu);transition:all .3s}
+.prog span.on{border-color:var(--cu2);color:var(--ink)}
+.stp{display:none}.stp.act{display:block;animation:sl .4s ease}
+@keyframes sl{from{opacity:0;transform:translateX(14px)}}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.f{margin-bottom:16px}.f.w{grid-column:1/-1}
+.f label,.f .lb{display:block;font-size:13.5px;color:#d9c2b3;margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;height:52px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,228,212,.16);background:var(--card);color:var(--ink);font:400 16px var(--f);outline:none;appearance:none;-webkit-appearance:none;transition:border-color .2s}
+.f textarea{height:auto;min-height:110px;padding:14px 16px;resize:vertical;line-height:1.5}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--cu2) 50%),linear-gradient(135deg,var(--cu2) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:42px}
+.f select option{background:var(--card)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--cu2)}
+.err{border-color:#e0664a!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,228,212,.16);display:inline-flex;align-items:center;cursor:pointer;font-size:14px;color:#e4cdbf;margin:0;transition:all .2s}
+.chips input:checked+label{background:var(--cu);border-color:var(--cu);color:#1a0f07}
+.chips input:focus-visible+label{outline:2px solid var(--cu2);outline-offset:2px}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.acts small{font-size:12.5px;color:var(--mu);max-width:300px;line-height:1.5}
+.ghost{min-height:54px;padding:0 22px;border-radius:4px;border:1px solid var(--ln);background:none;color:var(--ink);font:500 15px var(--f);cursor:pointer}
+.ferr{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:rgba(224,102,74,.12);border:1px solid rgba(224,102,74,.4);font-size:14px}
+
+/* OBRIGADO */
+#ok{display:none;position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto}
+#ok.show{display:block;animation:fd .6s ease}
+#ok .top{border-bottom:1px solid var(--ln)}
+#ok .top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+#ok .top img{height:46px;border-radius:6px}
+#ok .top span{font-size:13px;color:var(--mu)}
+.ty{padding:clamp(40px,6vw,90px) 0 80px}
+.ty .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,72px);align-items:center}
+.ty h1{font-size:clamp(50px,6.6vw,96px)}
+.ty h1 em{font-style:normal;color:var(--cu2)}
+.ty .lead{max-width:500px}
+.st{margin-top:34px;max-width:520px;border-radius:16px;background:var(--card);overflow:hidden}
+.st div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--ln);font-size:15px}
+.st div:last-child{border-bottom:0}
+.st em{font-style:normal;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.st .done em{background:var(--ink);color:#1a0f07;border-color:var(--ink)}
+.st .now em{background:var(--cu);color:#1a0f07;border-color:var(--cu)}
+.st .now em::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#1a0f07;margin-right:7px;vertical-align:middle;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.yn{display:flex;gap:10px;margin-top:22px;max-width:520px}
+.yn b{flex:1;height:70px;border-radius:12px;display:grid;place-items:center;font:700 34px/1 var(--f);font-stretch:62%;border:1px solid var(--ln);background:var(--bg2)}
+.yn b:first-child{border-color:var(--cu)}
+.ty .note{margin-top:14px;font-size:14px;color:var(--mu);max-width:520px}
+.sig{margin-top:30px;font:700 30px/1 var(--f);font-stretch:62%;text-transform:uppercase}
+.sig small{display:block;margin-top:8px;font:400 13px var(--f);font-stretch:100%;text-transform:none;color:var(--mu)}
+
+/* RESPONSIVO */
+@media (max-width:1000px){
+  .nav nav{display:none}
+  .pillars{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:minmax(0,1fr);max-width:500px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .about .wrap,.faq .wrap,.ty .wrap{grid-template-columns:minmax(0,1fr)}
+  .host{max-width:480px}
+}
+/* celular: foto do expert no topo, atrás da headline, com degradê */
+@media (max-width:600px){
+  .nav{display:none}
+  .hero{padding:0 0 36px}
+  .hero .wrap{display:block;padding:0}
+  .hero .vis{position:relative;height:47svh;min-height:250px}
+  .hero .frame{position:absolute;inset:0;padding:0;border-radius:0;background:none;box-shadow:none}
+  .hero .frame .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+  .hero .frame .ph img{object-position:50% 14%}
+  .hero .frame .ph::after{background:linear-gradient(0deg,var(--bg) 2%,rgba(26,18,11,.55) 38%,transparent 70%)}
+  .hero .frame .tag{display:none}
+  .mlogo{display:block!important;position:absolute;z-index:3;top:14px;left:16px;height:40px;width:auto;border-radius:6px}
+  .hero .txt{position:relative;z-index:2;margin-top:-96px;padding:0 20px}
+  .hero .eyebrow{margin-bottom:10px;font-size:12px}
+  .hero h1{font-size:clamp(33px,9.6vw,44px)}
+  .hero .sub{margin-top:12px;font-size:15px;line-height:1.45}
+  .hero .ctas{margin-top:16px;gap:0}
+  .hero .ctas .btn{width:100%}
+  .hero .ctas .lnk{display:none}
+  .facts{margin-top:14px;gap:8px 14px;font-size:13px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .fg{grid-template-columns:minmax(0,1fr)}
+  .final .row .btn{width:100%}
+  .v2{padding-bottom:96px}
+  .v2b{width:100%;justify-content:center}
+  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(20,13,8,.92);backdrop-filter:blur(10px);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .3s}
+  .bar.on{transform:none}
+  .bar .btn{width:100%}
+  .ty{padding-top:0}
+  .ty .pic{order:-1;margin:0 -20px}
+  .ty .pic .frame{padding:0;border-radius:0;background:none;box-shadow:none}
+  .ty .pic .frame .ph{border-radius:0;aspect-ratio:4/3.6}
+  #ok .top{display:none}
+}
+@media (max-width:600px) and (max-height:700px){
+  .hero .vis{height:40svh;min-height:220px}
+  .hero .txt{margin-top:-84px}
+  .hero h1{font-size:clamp(30px,8.8vw,38px)}
+  .hero .sub{font-size:14px;margin-top:10px}
+  .hero .ctas{margin-top:12px}
+  .hero .ctas .btn{min-height:50px}
+  .facts{margin-top:11px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="O Próximo Nível Podcast com Márcio Castro" width="150" height="177">
+    <nav aria-label="Seções"><a href="#programa">Programa</a><a href="#convidados">Convidados</a><a href="#etapas">Etapas</a><a href="#perguntas">Perguntas</a></nav>
+    <button class="btn" data-open>Pedir minha entrevista</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="vis">
+      <img class="mlogo" src="img/logo.png" alt="" style="display:none">
+      <div class="frame">
+        <div class="ph"><img src="img/marcio.webp" alt="Márcio Castro" width="1500" height="2000" fetchpriority="high"></div>
+        <div class="tag"><b>Márcio Castro</b><span>Empresário, palestrante<br>e investidor</span></div>
+      </div>
+    </div>
+    <div class="txt">
+      <div class="eyebrow">O Próximo Nível Podcast · com Márcio Castro</div>
+      <h1 class="h">Entrevistas que transformam trajetória em autoridade e venda.</h1>
+      <p class="sub">Empresários, investidores e mentores à mesa com Márcio Castro. Um episódio que posiciona você e faz o cliente chegar pronto para comprar.</p>
+      <div class="ctas">
+        <button class="btn" data-open>Pedir minha entrevista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+        <a class="lnk" href="#etapas">Ver como funciona</a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Seleção individual</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aplicação em 2 minutos</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Resposta: sim ou não</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="programa">
+  <div class="wrap">
+    <div>
+      <h2 class="h">Podcast de negócios e entrevistas premium</h2>
+      <p class="lead">O Próximo Nível recebe quem já construiu algo relevante e quer ser percebido pelo tamanho que tem.</p>
+      <p class="lead">A conversa é conduzida para mostrar a sua trajetória, as suas decisões e os seus resultados, com profundidade e sem roteiro de vitrine.</p>
+      <div class="pillars">
+        <div><b>Autoridade percebida</b><span>Você aparece ao lado de quem já joga em outro patamar.</span></div>
+        <div><b>Ancoragem de valor</b><span>O cliente conhece a sua história antes de ouvir o seu preço.</span></div>
+        <div><b>Conteúdo que vende</b><span>Episódio e cortes para usar nas suas redes e na sua venda.</span></div>
+      </div>
+    </div>
+    <article class="host">
+      <img src="img/marcio-sm.webp" alt="Márcio Castro" width="750" height="1000" loading="lazy">
+      <div class="t"><h3>Márcio Castro, apresentador</h3><p>Empresário, palestrante e investidor. Conduz cada entrevista do Próximo Nível.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec cases" id="convidados">
+  <div class="wrap">
+    <h2 class="h">Quem já sentou<br>nesta mesa</h2>
+    <div class="cards">
+      <article class="case">
+        <iframe src="https://www.instagram.com/p/DgGhPd9kwkP/embed/" loading="lazy" scrolling="no" title="Andreia Mott no Próximo Nível Podcast"></iframe>
+        <div class="t"><h3>Andreia Mott</h3><p>Investidora e apresentadora</p><a href="https://www.instagram.com/p/DgGhPd9kwkP/" target="_blank" rel="noopener">Ver no Instagram</a></div>
+      </article>
+      <article class="case">
+        <iframe src="https://www.instagram.com/p/Df8brBcE2rx/embed/" loading="lazy" scrolling="no" title="Fabrício Leitão no Próximo Nível Podcast"></iframe>
+        <div class="t"><h3>Fabrício Leitão</h3><p>Empresário e mentor</p><a href="https://www.instagram.com/p/Df8brBcE2rx/" target="_blank" rel="noopener">Ver no Instagram</a></div>
+      </article>
+      <article class="case">
+        <iframe src="https://www.instagram.com/p/Ddc_2LaEbzB/embed/" loading="lazy" scrolling="no" title="Lucas Almeida no Próximo Nível Podcast"></iframe>
+        <div class="t"><h3>Lucas Almeida</h3><p>Empresário e investidor</p><a href="https://www.instagram.com/p/Ddc_2LaEbzB/" target="_blank" rel="noopener">Ver no Instagram</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="etapas">
+  <div class="wrap">
+    <h2 class="h">Como funciona</h2>
+    <div class="steps">
+      <div class="step"><h3>Aplicação</h3><p>Você preenche seus dados e conta sobre a sua atuação. Leva 2 minutos.</p></div>
+      <div class="step"><h3>Análise da jornada</h3><p>A sua trajetória é analisada individualmente por Márcio Castro e equipe.</p></div>
+      <div class="step"><h3>Retorno</h3><p>Você recebe uma resposta direta pelo WhatsApp: sim ou não.</p></div>
+      <div class="step"><h3>Gravação</h3><p>Aprovado, você recebe os próximos passos para a sua entrevista.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="perguntas">
+  <div class="wrap">
+    <div>
+      <h2 class="h">Perguntas sobre<br>o programa</h2>
+      <p class="lead">Outras dúvidas são respondidas pela equipe no WhatsApp, depois da sua aplicação.</p>
+      <div class="pic"><img src="img/marcio-sm.webp" alt="" width="750" height="1000" loading="lazy"></div>
+    </div>
+    <div>
+      <details open><summary>Quem pode aplicar?</summary><p>Empresários, sócios, executivos, investidores, mentores e especialistas com uma trajetória real para contar.</p></details>
+      <details><summary>Como é feita a seleção?</summary><p>Cada aplicação é analisada individualmente: trajetória, resultados, posicionamento e o que a sua história entrega para quem assiste.</p></details>
+      <details><summary>Como eu recebo a resposta?</summary><p>Pelo WhatsApp que você informar na aplicação. A resposta é direta: sim ou não.</p></details>
+      <details><summary>Quem apresenta o podcast?</summary><p>Márcio Castro, empresário, palestrante e investidor.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="row">
+      <div><h2 class="h">Peça sua entrevista</h2><p>Aplicação em 2 minutos. Resposta pelo WhatsApp.</p></div>
+      <button class="btn" data-open>Pedir minha entrevista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="word" aria-hidden="true">O Próximo Nível</div>
+  </div>
+</section>
+</main>
+
+<div class="v2"><div class="wrap"><a class="ghost v2b" href="v2/">Ver versão 2 da página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="14" height="14"><path d="M9 6l6 6-6 6"/></svg></a></div></div>
+<footer><div class="wrap"><span>© <span id="yr"></span> O Próximo Nível Podcast · Márcio Castro</span><span>Uma realização V8</span></div></footer>
+
+<div class="bar" id="bar"><button class="btn" data-open>Pedir minha entrevista</button></div>
+
+<!-- FORMULÁRIO -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="ft">
+  <div class="panel"><div class="pin">
+    <div class="ptop"><img src="img/logo.png" alt="" width="150" height="177"><button class="x" data-close aria-label="Fechar">✕</button></div>
+    <h3 class="h" id="ft">Peça sua entrevista</h3>
+    <div class="prog"><span class="on" id="p1">1 · Dados pessoais</span><span id="p2">2 · Sua atuação</span></div>
+    <form id="form" novalidate>
+      <div class="stp act" data-s="1">
+        <div class="fg">
+          <div class="f w"><label for="nome">Nome completo</label><input id="nome" name="nome" required autocomplete="name"></div>
+          <div class="f"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+          <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div class="f"><label for="instagram">Instagram</label><input id="instagram" name="instagram" required placeholder="@perfil" autocapitalize="off"></div>
+          <div class="f"><label for="cidade">Cidade / UF</label><input id="cidade" name="cidade" required autocomplete="address-level2"></div>
+        </div>
+        <div class="acts"><small>Seus dados são usados apenas na análise da sua aplicação.</small><button type="button" class="btn" id="next">Continuar</button></div>
+      </div>
+      <div class="stp" data-s="2">
+        <div class="fg">
+          <div class="f"><label for="empresa">Empresa</label><input id="empresa" name="empresa" required autocomplete="organization"></div>
+          <div class="f"><label for="cargo">Cargo</label><select id="cargo" name="cargo" required><option value="">Selecione</option><option>Fundador(a) / CEO</option><option>Sócio(a)</option><option>Diretor(a) / C-Level</option><option>Investidor(a)</option><option>Mentor(a) / Especialista</option><option>Profissional liberal</option><option>Outro</option></select></div>
+          <div class="f"><label for="segmento">Segmento</label><select id="segmento" name="segmento" required><option value="">Selecione</option><option>Varejo / E-commerce</option><option>Serviços B2B</option><option>Saúde e estética</option><option>Imobiliário / Construção</option><option>Educação / Infoprodutos</option><option>Tecnologia</option><option>Indústria</option><option>Finanças / Investimentos</option><option>Agronegócio</option><option>Jurídico / Consultoria</option><option>Outro</option></select></div>
+          <div class="f"><label for="faturamento">Faturamento anual</label><select id="faturamento" name="faturamento" required><option value="">Selecione</option><option>Até R$ 500 mil</option><option>R$ 500 mil a R$ 1 milhão</option><option>R$ 1 a 5 milhões</option><option>R$ 5 a 20 milhões</option><option>R$ 20 a 100 milhões</option><option>Acima de R$ 100 milhões</option></select></div>
+          <div class="f"><label for="equipe">Tamanho da equipe</label><select id="equipe" name="equipe" required><option value="">Selecione</option><option>Só eu</option><option>2 a 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select></div>
+          <div class="f"><label for="tempo_mercado">Tempo de mercado</label><select id="tempo_mercado" name="tempo_mercado" required><option value="">Selecione</option><option>Menos de 2 anos</option><option>2 a 5 anos</option><option>5 a 10 anos</option><option>Mais de 10 anos</option></select></div>
+          <div class="f w"><span class="lb">O que você quer com o episódio</span>
+            <div class="chips">
+              <input type="checkbox" id="o1" name="objetivo" value="Vender mais"><label for="o1">Vender mais</label>
+              <input type="checkbox" id="o2" name="objetivo" value="Aumentar ticket"><label for="o2">Aumentar ticket</label>
+              <input type="checkbox" id="o3" name="objetivo" value="Autoridade no mercado"><label for="o3">Autoridade no mercado</label>
+              <input type="checkbox" id="o4" name="objetivo" value="Atrair investidores ou sócios"><label for="o4">Atrair investidores ou sócios</label>
+              <input type="checkbox" id="o5" name="objetivo" value="Lançar produto"><label for="o5">Lançar produto</label>
+              <input type="checkbox" id="o6" name="objetivo" value="Marca pessoal"><label for="o6">Marca pessoal</label>
+            </div></div>
+          <div class="f w"><label for="historia">Por que a sua história merece estar no Próximo Nível?</label><textarea id="historia" name="historia" required placeholder="Trajetória, conquistas e o que você pode ensinar a quem assiste."></textarea></div>
+        </div>
+        <div class="acts"><button type="button" class="ghost" id="back">Voltar</button><button type="submit" class="btn" id="send">Enviar aplicação</button></div>
+        <div class="ferr" id="ferr">Não conseguimos enviar agora. Confira sua conexão e tente de novo.</div>
+      </div>
+    </form>
+  </div></div>
+</div>
+
+<!-- OBRIGADO -->
+<div id="ok" aria-live="polite">
+  <div class="top"><div class="wrap"><img src="img/logo.png" alt="O Próximo Nível Podcast" width="150" height="177"><span>Aplicação recebida</span></div></div>
+  <section class="ty">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Aplicação recebida</div>
+        <h1 class="h"><span id="okn">Sua jornada</span> está <em>em análise.</em></h1>
+        <p class="lead">Cada aplicação passa pela avaliação pessoal de Márcio Castro. A sua trajetória é analisada por inteiro: o que você construiu, onde quer chegar e o que a sua história entrega para quem assiste.</p>
+        <div class="st">
+          <div class="done">Aplicação recebida<em>Concluído</em></div>
+          <div class="now">Análise da sua jornada<em>Em andamento</em></div>
+          <div>Retorno pelo WhatsApp<em>Aguardando</em></div>
+        </div>
+        <div class="yn"><b>Sim</b><b>Não</b></div>
+        <p class="note">A resposta é direta. A mesa é pequena, e é por isso que ela tem peso.</p>
+        <div class="sig">Márcio Castro<small>Empresário, palestrante e investidor</small></div>
+      </div>
+      <div class="pic"><div class="frame"><div class="ph"><img src="img/marcio.webp" alt="Márcio Castro" width="1500" height="2000"></div><div class="tag"><b>O Próximo Nível</b><span>Podcast</span></div></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+/* aplicações gravadas no Supabase (tabela leads_proximo_nivel, só inserção) */
+const SUPABASE_URL='https://hmnhcinkmfwtutkbxejb.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhtbmhjaW5rbWZ3dHV0a2J4ZWpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3ODM3ODcsImV4cCI6MjEwODM1OTc4N30.WRIigm-qiUAjfwYf7GjwTfJzjH_t8dWCWgFftRE07oo';
+const insertRow=row=>fetch(SUPABASE_URL+'/rest/v1/leads_proximo_nivel',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row),keepalive:true}).then(r=>{if(!r.ok)throw new Error(r.status)});
+
+const qs=new URLSearchParams(location.search);
+const utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k)});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const modal=document.getElementById('modal'),form=document.getElementById('form'),steps=form.querySelectorAll('.stp');
+const open=()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>form.nome.focus(),120)};
+const close=()=>{modal.classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+document.querySelector('[data-close]').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* barra fixa no celular depois da primeira dobra */
+const bar=document.getElementById('bar'),hero=document.querySelector('.hero');
+new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting),{threshold:0}).observe(hero);
+
+const go=n=>{steps.forEach(s=>s.classList.toggle('act',s.dataset.s==n));document.getElementById('p2').classList.toggle('on',n===2);modal.scrollTo({top:0,behavior:'smooth'})};
+const valid=step=>{let ok=true,first=null;
+  step.querySelectorAll('[required]').forEach(el=>{let g=el.value.trim()!=='';
+    if(el.type==='email')g=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if(el.name==='whatsapp')g=el.value.replace(/\D/g,'').length>=10;
+    el.classList.toggle('err',!g);if(!g&&!first)first=el;ok=ok&&g});
+  if(first)first.focus();return ok};
+form.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>el.classList.remove('err')));
+form.whatsapp.addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+form.instagram.addEventListener('blur',e=>{const v=e.target.value.trim().replace(/^@+/,'');if(v)e.target.value='@'+v});
+document.getElementById('next').addEventListener('click',()=>{if(valid(steps[0]))go(2)});
+document.getElementById('back').addEventListener('click',()=>go(1));
+
+form.addEventListener('submit',async e=>{e.preventDefault();if(!valid(steps[1]))return;
+  const btn=document.getElementById('send'),ferr=document.getElementById('ferr');
+  btn.disabled=true;btn.textContent='Enviando…';ferr.style.display='none';
+  const fd=new FormData(form),row=Object.fromEntries(fd.entries());
+  row.objetivo=fd.getAll('objetivo');row.page=location.pathname;Object.assign(row,utm);
+  try{await insertRow(row)}
+  catch(err){btn.disabled=false;btn.textContent='Enviar aplicação';ferr.style.display='block';return}
+  try{localStorage.setItem('pn_nome',row.nome)}catch(_){}
+  thanks(row.nome)});
+
+function thanks(nome){close();
+  const f=(nome||'').trim().split(/\s+/)[0];
+  if(f)document.getElementById('okn').textContent=f+', sua jornada';
+  document.getElementById('ok').classList.add('show');document.body.style.overflow='hidden';
+  history.replaceState(null,'','#obrigado');scrollTo(0,0)}
+if(location.hash==='#obrigado'){let n='';try{n=localStorage.getItem('pn_nome')||''}catch(_){}thanks(n)}
+}
+</script>
+</body>
+</html>
