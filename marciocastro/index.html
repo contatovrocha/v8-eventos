@@ -241,6 +241,74 @@ footer>span{display:block}
   .hero .brand{font-size:13px}
   .hero .txt{margin-top:-80px}
 }
+@media (min-width:1000px){
+  body{font-size:16px}
+  .col{max-width:1200px;padding:0 48px}
+  .bar{display:none}
+  /* hero em duas colunas: texto à esquerda, cartaz à direita */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:72px;align-items:center;max-width:1200px;margin:0 auto;padding:40px 48px 40px}
+  .hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:repeating-linear-gradient(118deg,#090909 0 46px,#050505 46px 92px);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+  .hero .vis{height:min(700px,calc(100vh - 80px));min-height:600px;max-width:none;width:100%;margin:0;border-radius:28px;border:1px solid var(--ln2)}
+  .hero .vis::after{background:linear-gradient(0deg,rgba(5,5,5,.9) 0%,transparent 28%)}
+  .hero .vis .brand{top:22px;left:24px;font-size:13px}
+  .hero .vn{font-size:112px;top:50%}
+  .hero .vis img.p{top:9%;height:150%;transform:translateX(-48%)}
+  .hero .txt{order:-1;margin:0;padding:0;max-width:none}
+  .role{justify-content:flex-start;font-size:15px}
+  .role::before{display:none}
+  .role::after{flex:0 0 90px}
+  .hero h1{margin-top:22px;font-size:clamp(56px,5vw,76px);line-height:.92}
+  .hero .sub{margin-top:22px;max-width:500px;font-size:19px}
+  .hero .cta{margin-top:34px}
+  .hero .cta .btn{width:auto;min-width:360px;min-height:62px;font-size:17px;padding:0 40px}
+  .facts{justify-content:flex-start;gap:30px;margin-top:22px;font-size:14px}
+  .facts svg{width:17px;height:17px}
+
+  .sec{padding-top:110px}
+  #convidados{padding-top:90px}
+  .sec .eyebrow{font-size:15px}
+  .sec h2{font-size:clamp(56px,5vw,72px)}
+  #convidados .stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+  .case iframe{height:560px}
+  .duo{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+  .mini{padding:28px 28px 30px}
+  .mini.w{grid-column:auto;display:block}
+  .mini.w b{margin-top:12px}
+  .mini b{font-size:17px}
+  .mini span{font-size:15px}
+  .mini svg{width:34px;height:34px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:48px}
+  .step{flex-direction:column;gap:22px;padding:28px}
+  .step::before{font-size:56px;width:auto}
+  .step b{font-size:18px}
+  .step span{font-size:15px}
+  .faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px;align-items:start}
+  .faq summary{padding:24px;font-size:17px}
+  .faq details p{padding:0 24px 24px;font-size:15px}
+  .final{margin-top:110px}
+  .final .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left}
+  .final .ph{height:520px}
+  .final .ph img{height:175%}
+  .final .ph::after{background:linear-gradient(90deg,transparent 55%,var(--card) 100%),linear-gradient(0deg,var(--card) 2%,transparent 30%)}
+  .final .in{margin:0;padding:48px 56px 48px 24px}
+  .final h2{font-size:clamp(60px,5.4vw,80px)}
+  .final p{font-size:18px;margin-top:14px}
+  .final .btn{width:auto;min-width:340px;min-height:62px;font-size:17px;margin-top:30px}
+  .endbrand{padding-top:80px}
+  footer{padding-bottom:48px}
+  /* formulário em duas colunas */
+  .panel{width:min(720px,calc(100% - 40px))}
+  .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+  .f.w{grid-column:1/-1}
+  /* obrigado */
+  .ty{padding:60px 0 80px}
+  .ty .wrap{max-width:1200px;padding:0 48px;display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:72px;align-items:center}
+  .ty .pic{order:2;margin:0}
+  .ty .pic .frame{height:640px;border-radius:28px;border:1px solid var(--ln2)}
+  .ty .eyebrow{margin-top:0}
+  .ty h1{font-size:clamp(60px,5.6vw,84px)}
+  .ty .lead{font-size:17px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -332,7 +400,6 @@ footer>span{display:block}
   </section>
 
   <div class="endbrand"><div class="brand" role="img" aria-label="O Próximo Nível Podcast com Márcio Castro"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="b1">O Próximo</span><span class="b2">Nível</span><span class="b3">Podcast</span><span class="b4">com Márcio Castro</span></div></div>
-  <div class="v2"><a class="ghost" href="v2/">Ver versão 2 da página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="14" height="14"><path d="M9 6l6 6-6 6"/></svg></a></div>
   <footer><span>© <span id="yr"></span> O Próximo Nível Podcast · Márcio Castro</span><span>Uma realização V8</span></footer>
 </div>
 </main>
