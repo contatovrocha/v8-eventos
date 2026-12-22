@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/marcio-cut.webp">
 <style>
 :root{
@@ -65,6 +65,20 @@ button{font-family:inherit}
 .facts li{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .facts svg{width:15px;height:15px;color:var(--g2);flex:none}
 
+
+/* logomarca */
+.brand{display:inline-flex;flex-direction:column;align-items:center;font-family:'Oswald',var(--f);text-transform:uppercase;color:#fff;line-height:1;user-select:none}
+.brand .mic{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--gold);color:#1b1305;margin-bottom:.3em}
+.brand .mic svg{width:58%;height:58%}
+.brand .b1{font-weight:700;font-size:1.25em;letter-spacing:.01em}
+.brand .b2{font-weight:700;font-size:2.35em;letter-spacing:.02em;margin-top:.12em}
+.brand .b3{margin-top:.12em;padding:.18em .6em .14em;background:var(--gold);color:#1b1305;font-weight:700;font-size:.82em;letter-spacing:.32em;text-indent:.32em;border-radius:2px}
+.brand .b4{margin-top:.38em;font-family:var(--f);font-weight:600;font-size:.52em;letter-spacing:.18em;color:var(--g1)}
+.hero .brand{position:absolute;z-index:3;top:16px;left:18px;font-size:11px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+.endbrand{display:flex;justify-content:center;padding:44px 0 6px}
+.endbrand .brand{font-size:19px}
+.ptop .brand{font-size:9px}
+
 /* CARDS */
 .stack{display:grid;gap:14px;margin-top:34px}
 .card{position:relative;border:1px solid var(--ln);border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden}
@@ -79,6 +93,7 @@ button{font-family:inherit}
 .row .btn{flex:none}
 
 .sec{padding:52px 0 0}
+#convidados{padding-top:44px}
 .sec h2{font-size:clamp(34px,9vw,42px);text-align:center}
 .sec .lead{margin:10px auto 0;max-width:420px;text-align:center;color:var(--mu);font-size:14.5px}
 .sec .eyebrow{display:block;text-align:center;margin-bottom:10px}
@@ -206,13 +221,12 @@ footer>span{display:block}
   .hero .cta{margin-top:12px}
   .hero .cta .btn{min-height:50px}
   .facts{margin-top:10px;font-size:11.5px}
-  .hero .logo,.hero .ig{width:auto;height:40px}
-  .hero .ig{width:40px}
+  .hero .brand{font-size:9.5px;top:12px}
 }
 @media (max-width:360px){.facts{font-size:11px}.facts svg{display:none}}
 @media (min-width:601px){
-  .hero .vis{height:600px;max-height:none;margin:0 auto;max-width:760px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
-  .hero .logo{left:calc(50% - 250px)}
+  .hero .vis{height:600px;max-height:none;margin:0 auto;max-width:760px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .hero .brand{left:calc(50% - 250px);font-size:13px}
   .hero .txt{margin-top:-150px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -223,7 +237,7 @@ footer>span{display:block}
 <main>
 <section class="hero">
   <div class="vis">
-    <img class="logo" src="img/logo.png" alt="O Próximo Nível Podcast" width="150" height="177">
+    <div class="brand" role="img" aria-label="O Próximo Nível Podcast com Márcio Castro"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="b1">O Próximo</span><span class="b2">Nível</span><span class="b3">Podcast</span><span class="b4">com Márcio Castro</span></div>
     <img class="p" src="img/marcio-cut.webp" alt="Márcio Castro" width="874" height="1700" fetchpriority="high">
   </div>
   <div class="col txt">
@@ -241,34 +255,21 @@ footer>span{display:block}
 </section>
 
 <div class="col">
-  <div class="stack">
-    <div class="card row">
-      <div class="th lg"><img src="img/logo.png" alt="" width="150" height="177"></div>
-      <div class="t"><small>Podcast</small><b>O Próximo Nível</b></div>
-      <button class="btn pill" data-open>Aplicar</button>
-    </div>
-    <div class="card row">
-      <div class="th"><img src="img/marcio-sm.webp" alt="" width="750" height="1000" loading="lazy" style="object-position:50% 15%"></div>
-      <div class="t"><small>Apresentador</small><b>Márcio Castro</b></div>
-      <a class="btn pill" href="#convidados">Ver</a>
-    </div>
-  </div>
-
   <section class="sec" id="convidados">
     <span class="eyebrow">Episódios</span>
     <h2 class="h">Quem já sentou <span class="gt">nesta mesa</span></h2>
     <div class="stack">
       <article class="card case">
         <iframe src="https://www.instagram.com/p/DgGhPd9kwkP/embed/" loading="lazy" scrolling="no" title="Andreia Mott no Próximo Nível Podcast"></iframe>
-        <div class="row"><div class="t"><b class="gt">Andreia Mott</b><small>Investidora e apresentadora</small></div><a class="btn pill" href="https://www.instagram.com/p/DgGhPd9kwkP/" target="_blank" rel="noopener">Assistir</a></div>
+        <div class="row"><div class="t"><b class="gt">Andreia Mott</b><small>Investidora e apresentadora</small></div></div>
       </article>
       <article class="card case">
         <iframe src="https://www.instagram.com/p/Df8brBcE2rx/embed/" loading="lazy" scrolling="no" title="Fabrício Leitão no Próximo Nível Podcast"></iframe>
-        <div class="row"><div class="t"><b class="gt">Fabrício Leitão</b><small>Empresário e mentor</small></div><a class="btn pill" href="https://www.instagram.com/p/Df8brBcE2rx/" target="_blank" rel="noopener">Assistir</a></div>
+        <div class="row"><div class="t"><b class="gt">Fabrício Leitão</b><small>Empresário e mentor</small></div></div>
       </article>
       <article class="card case">
         <iframe src="https://www.instagram.com/p/Ddc_2LaEbzB/embed/" loading="lazy" scrolling="no" title="Lucas Almeida no Próximo Nível Podcast"></iframe>
-        <div class="row"><div class="t"><b class="gt">Lucas Almeida</b><small>Empresário e investidor</small></div><a class="btn pill" href="https://www.instagram.com/p/Ddc_2LaEbzB/" target="_blank" rel="noopener">Assistir</a></div>
+        <div class="row"><div class="t"><b class="gt">Lucas Almeida</b><small>Empresário e investidor</small></div></div>
       </article>
     </div>
   </section>
@@ -316,6 +317,7 @@ footer>span{display:block}
     </div>
   </section>
 
+  <div class="endbrand"><div class="brand" role="img" aria-label="O Próximo Nível Podcast com Márcio Castro"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="b1">O Próximo</span><span class="b2">Nível</span><span class="b3">Podcast</span><span class="b4">com Márcio Castro</span></div></div>
   <div class="v2"><a class="ghost" href="v2/">Ver versão 2 da página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="14" height="14"><path d="M9 6l6 6-6 6"/></svg></a></div>
   <footer><span>© <span id="yr"></span> O Próximo Nível Podcast · Márcio Castro</span><span>Uma realização V8</span></footer>
 </div>
@@ -326,7 +328,7 @@ footer>span{display:block}
 <!-- FORMULÁRIO -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="ft">
   <div class="panel"><div class="pin">
-    <div class="ptop"><img src="img/logo.png" alt="" width="150" height="177"><button class="x" data-close aria-label="Fechar">✕</button></div>
+    <div class="ptop"><div class="brand" role="img" aria-label="O Próximo Nível Podcast com Márcio Castro"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="b1">O Próximo</span><span class="b2">Nível</span><span class="b3">Podcast</span><span class="b4">com Márcio Castro</span></div><button class="x" data-close aria-label="Fechar">✕</button></div>
     <h3 class="h" id="ft">Peça sua entrevista</h3>
     <div class="prog"><span class="on" id="p1">1 · Dados pessoais</span><span id="p2">2 · Sua atuação</span></div>
     <form id="form" novalidate>
