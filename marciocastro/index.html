@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/marcio-cut.webp">
 <style>
 :root{
@@ -46,17 +46,26 @@ button{font-family:inherit}
 
 /* HERO */
 .hero{position:relative}
-.hero .vis{position:relative;height:56svh;min-height:300px;max-height:620px;overflow:hidden}
-.hero .vis::before{content:"";position:absolute;left:50%;top:6%;width:120%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(214,178,94,.22) 0%,rgba(214,178,94,.06) 38%,transparent 62%)}
-.hero .vis img.p{position:absolute;left:50%;top:2%;height:205%;width:auto;max-width:none;transform:translateX(-46%)}
-.hero .vis::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(5,5,5,.7) 26%,transparent 52%)}
-.hero .logo{position:absolute;z-index:3;top:14px;left:16px;height:46px;width:auto;border-radius:8px}
-.hero .ig{position:absolute;z-index:3;top:14px;right:16px;width:46px;height:46px;border-radius:12px;border:1px solid var(--ln);display:grid;place-items:center;background:rgba(5,5,5,.45);backdrop-filter:blur(6px)}
-.hero .ig svg{width:20px;height:20px;color:var(--g1)}
-.hero .txt{position:relative;z-index:2;margin-top:-118px}
-.name{font-family:var(--serif);font-weight:600;font-size:clamp(46px,13vw,62px);line-height:.95;letter-spacing:-.01em}
-.role{margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e7dccb}
-.hero h1{margin-top:20px;font-size:clamp(27px,7.4vw,34px)}
+.hero .vis{position:relative;height:58svh;min-height:310px;max-height:640px;overflow:hidden;background:#050505}
+/* laterais pretas com diagonais, como no cartaz */
+.hero .vis::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(118deg,transparent 0 30%,rgba(214,178,94,.0) 30%,rgba(214,178,94,.35) 30.3%,transparent 30.6%),
+  linear-gradient(62deg,transparent 0 62%,rgba(214,178,94,.35) 62.3%,transparent 62.6%),
+  repeating-linear-gradient(118deg,#0b0b0b 0 34px,#060606 34px 70px)}
+/* faixa central na cor da logomarca */
+.hero .band{position:absolute;top:0;bottom:0;left:25%;width:50%;background:
+  radial-gradient(ellipse 90% 55% at 50% 38%,rgba(255,228,150,.55),transparent 70%),
+  linear-gradient(180deg,#c9993f 0%,#9a6f22 45%,#4a3410 78%,#050505 100%)}
+.hero .vn{position:absolute;top:53%;z-index:1;font:800 clamp(60px,18vw,96px)/.8 'Barlow Condensed','Oswald',var(--f);text-transform:uppercase;color:#ecebe8;letter-spacing:.01em;white-space:nowrap;writing-mode:vertical-rl}
+.hero .vn.l{left:2.5%;transform:translateY(-50%) rotate(180deg)}
+.hero .vn.r{right:2.5%;transform:translateY(-50%)}
+.hero .vis img.p{position:absolute;z-index:2;left:50%;top:7%;height:178%;width:auto;max-width:none;transform:translateX(-47%)}
+.hero .vis::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,var(--bg) 3%,rgba(5,5,5,.75) 22%,transparent 46%)}
+.hero .txt{position:relative;z-index:3;margin-top:-64px}
+.role{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g1);white-space:nowrap}
+.role::before,.role::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ln))}
+.role::after{background:linear-gradient(270deg,transparent,var(--ln))}
+.hero h1{margin-top:14px;font-size:clamp(27px,7.4vw,34px)}
 .hero h1 em{font-style:italic}
 .hero .sub{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--mu)}
 .hero .cta{margin-top:18px}
@@ -212,10 +221,10 @@ footer>span{display:block}
 .sig small{display:block;margin-top:8px;font:600 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
 
 @media (max-width:600px) and (max-height:700px){
-  .hero .vis{height:50svh;min-height:250px}
-  .hero .txt{margin-top:-104px}
-  .name{font-size:clamp(40px,11.6vw,50px)}
-  .role{margin-top:6px;font-size:11px;letter-spacing:.14em}
+  .hero .vis{height:52svh;min-height:260px}
+  .hero .txt{margin-top:-56px}
+  .hero .vn{font-size:clamp(54px,17vw,74px)}
+  .role{font-size:10.5px;letter-spacing:.14em}
   .hero h1{margin-top:12px;font-size:clamp(23px,6.6vw,27px)}
   .hero .sub{font-size:13.5px;margin-top:8px}
   .hero .cta{margin-top:12px}
@@ -225,9 +234,12 @@ footer>span{display:block}
 }
 @media (max-width:360px){.facts{font-size:11px}.facts svg{display:none}}
 @media (min-width:601px){
-  .hero .vis{height:600px;max-height:none;margin:0 auto;max-width:760px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .hero .brand{left:calc(50% - 250px);font-size:13px}
-  .hero .txt{margin-top:-150px}
+  .hero .vis{height:640px;max-height:none;margin:0 auto;max-width:560px}
+  .hero .vn{font-size:112px;top:50%}
+  .hero .vn.l{left:5%}.hero .vn.r{right:5%}
+  .hero .vis{border-radius:0 0 28px 28px}
+  .hero .brand{font-size:13px}
+  .hero .txt{margin-top:-80px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -238,11 +250,13 @@ footer>span{display:block}
 <section class="hero">
   <div class="vis">
     <div class="brand" role="img" aria-label="O Próximo Nível Podcast com Márcio Castro"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="b1">O Próximo</span><span class="b2">Nível</span><span class="b3">Podcast</span><span class="b4">com Márcio Castro</span></div>
+    <div class="band"></div>
+    <div class="vn l" aria-hidden="true">Márcio</div>
+    <div class="vn r" aria-hidden="true">Castro</div>
     <img class="p" src="img/marcio-cut.webp" alt="Márcio Castro" width="874" height="1700" fetchpriority="high">
   </div>
   <div class="col txt">
-    <div class="name gt">Márcio Castro</div>
-    <div class="role">Empresário, palestrante e investidor</div>
+    <div class="role">Empresário · Palestrante · Investidor</div>
     <h1 class="h">Seu cliente vai conhecer sua história <em class="gt">antes de ouvir seu preço.</em></h1>
     <p class="sub">Seja entrevistado no Próximo Nível Podcast e use o episódio para vender com autoridade.</p>
     <div class="cta"><button class="btn" data-open>Quero ser entrevistado <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button></div>
