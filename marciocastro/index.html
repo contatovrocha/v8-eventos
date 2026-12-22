@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Barlow+Condensed:ital,wght@0,700;0,800;1,600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/marcio-cut.webp">
 <style>
 :root{
@@ -20,8 +20,8 @@
   --ink:#f4efe6; --mu:#b5ad9f; --mu2:#7c766c;
   --g1:#f7e3a1; --g2:#d9b25c; --g3:#a77a24;
   --gold:linear-gradient(180deg,#f7e3a1 0%,#e2bd67 45%,#b98a2f 100%);
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --f:'Montserrat',system-ui,sans-serif;
+  --serif:'Barlow Condensed','Oswald',sans-serif;
+  --f:'Barlow',system-ui,sans-serif;
   --col:520px;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -33,9 +33,9 @@ a{color:inherit}
 button{font-family:inherit}
 .col{width:100%;max-width:var(--col);margin:0 auto;padding:0 20px}
 :focus-visible{outline:2px solid var(--g2);outline-offset:3px}
-.h{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.h{font-family:var(--serif);font-weight:800;text-transform:uppercase;line-height:.96;letter-spacing:.005em;color:var(--ink);text-wrap:balance}
 .gt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--g2)}
+.eyebrow{font-family:var(--serif);font-style:italic;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--g2)}
 
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--gold);color:#1b1305;font:700 15px/1 var(--f);cursor:pointer;text-decoration:none;box-shadow:0 0 0 1px rgba(255,236,180,.35) inset,0 12px 34px -14px rgba(217,178,92,.75);transition:filter .2s,transform .2s}
@@ -62,12 +62,12 @@ button{font-family:inherit}
 .hero .vis img.p{position:absolute;z-index:2;left:50%;top:7%;height:178%;width:auto;max-width:none;transform:translateX(-47%)}
 .hero .vis::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,var(--bg) 3%,rgba(5,5,5,.75) 22%,transparent 46%)}
 .hero .txt{position:relative;z-index:3;margin-top:-64px}
-.role{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g1);white-space:nowrap}
+.role{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-style:italic;font-size:13.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#f2efe9;white-space:nowrap}
 .role::before,.role::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ln))}
 .role::after{background:linear-gradient(270deg,transparent,var(--ln))}
-.hero h1{margin-top:14px;font-size:clamp(27px,7.4vw,34px)}
-.hero h1 em{font-style:italic}
-.hero .sub{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--mu)}
+.hero h1{margin-top:14px;font-size:clamp(32px,9vw,42px)}
+.hero h1 em{font-style:normal}
+.hero .sub{margin-top:10px;font-size:16px;line-height:1.45;color:#cfc8bb}
 .hero .cta{margin-top:18px}
 .hero .cta .btn{width:100%}
 .facts{display:flex;justify-content:space-between;gap:8px;margin-top:14px;list-style:none;font-size:12px;color:var(--mu)}
@@ -103,13 +103,13 @@ button{font-family:inherit}
 
 .sec{padding:52px 0 0}
 #convidados{padding-top:44px}
-.sec h2{font-size:clamp(34px,9vw,42px);text-align:center}
+.sec h2{font-size:clamp(38px,10.5vw,48px);text-align:center}
 .sec .lead{margin:10px auto 0;max-width:420px;text-align:center;color:var(--mu);font-size:14.5px}
 .sec .eyebrow{display:block;text-align:center;margin-bottom:10px}
 
 .case iframe{display:block;width:100%;height:600px;border:0;background:#000}
 .case .row{border-top:1px solid var(--ln2)}
-.case .row .t b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1}
+.case .row .t b{font-family:var(--serif);font-size:26px;font-weight:800;text-transform:uppercase;line-height:1}
 .case .row .t small{margin-top:4px;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;font-weight:600}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
@@ -122,7 +122,7 @@ button{font-family:inherit}
 
 .steps{display:grid;gap:12px;margin-top:28px;counter-reset:s}
 .step{display:flex;gap:16px;align-items:flex-start;padding:18px 18px 18px 16px;counter-increment:s}
-.step::before{content:counter(s,decimal-leading-zero);flex:none;width:46px;font:600 38px/1 var(--serif);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step::before{content:counter(s,decimal-leading-zero);flex:none;width:46px;font:800 40px/1 var(--serif);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .step b{display:block;font-size:15px;font-weight:700}
 .step span{display:block;margin-top:4px;font-size:13.5px;color:var(--mu)}
 
@@ -141,7 +141,7 @@ button{font-family:inherit}
 .final .ph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(214,178,94,.22),transparent 60%)}
 .final .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--card) 4%,transparent 55%)}
 .final .in{position:relative;margin-top:-70px;padding:0 20px 24px}
-.final h2{font-size:clamp(34px,9vw,42px)}
+.final h2{font-size:clamp(38px,10.5vw,48px)}
 .final p{margin-top:8px;font-size:14px;color:var(--mu)}
 .final .btn{width:100%;margin-top:18px}
 
@@ -203,7 +203,7 @@ footer>span{display:block}
 .ty .pic .tag{display:none}
 .ty .eyebrow{position:relative;margin-top:-40px}
 .ty h1{margin-top:10px;font-size:clamp(40px,11vw,54px)}
-.ty h1 em{font-style:italic;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ty h1 em{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ty .lead{margin-top:14px;color:var(--mu);font-size:14.5px}
 .st{margin-top:24px;border:1px solid var(--ln);border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden}
 .st div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--ln2);font-size:14.5px}
@@ -214,18 +214,18 @@ footer>span{display:block}
 .st .now em::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#1b1305;margin-right:7px;vertical-align:middle;animation:bl 1.2s steps(2) infinite}
 @keyframes bl{50%{opacity:.2}}
 .yn{display:flex;gap:10px;margin-top:14px}
-.yn b{flex:1;height:70px;border-radius:16px;display:grid;place-items:center;font:600 34px/1 var(--serif);border:1px solid var(--ln2);background:var(--card)}
+.yn b{flex:1;height:70px;border-radius:16px;display:grid;place-items:center;font:800 34px/1 var(--serif);text-transform:uppercase;border:1px solid var(--ln2);background:var(--card)}
 .yn b:first-child{border-color:var(--ln);color:var(--g1)}
 .ty .note{margin-top:14px;font-size:13.5px;color:var(--mu)}
-.sig{margin-top:26px;font:600 34px/1 var(--serif)}
+.sig{margin-top:26px;font:800 34px/1 var(--serif);text-transform:uppercase}
 .sig small{display:block;margin-top:8px;font:600 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
 
 @media (max-width:600px) and (max-height:700px){
   .hero .vis{height:52svh;min-height:260px}
   .hero .txt{margin-top:-56px}
   .hero .vn{font-size:clamp(54px,17vw,74px)}
-  .role{font-size:10.5px;letter-spacing:.14em}
-  .hero h1{margin-top:12px;font-size:clamp(23px,6.6vw,27px)}
+  .role{font-size:12px;letter-spacing:.18em}
+  .hero h1{margin-top:10px;font-size:clamp(28px,8vw,32px)}
   .hero .sub{font-size:13.5px;margin-top:8px}
   .hero .cta{margin-top:12px}
   .hero .cta .btn{min-height:50px}
