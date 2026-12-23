@@ -27,3 +27,9 @@ Toda vez que uma data de evento mudar em página, criativo, mensagem ou planejam
 - Confira o dia da semana no calendário do ano certo antes de escrever (ex.: `python3 -c "import datetime;print(datetime.date(2026,12,11).weekday())"`, 0 = segunda). Nunca copie o dia da semana da data anterior.
 - Troque juntos a data curta (11/12), a data por extenso (11 de dezembro), o dia da semana (sexta), o `EVENT_DATE` do script e as datas dos criativos.
 - Depois, procure no arquivo a data e o mês antigos para garantir que não sobrou nenhum.
+
+## Como trabalhar (regra do dono)
+
+- Entregue a tarefa pronta. Não devolva opções nem pergunte "como fazer" quando dá para decidir sozinho.
+- Se um caminho falhar (sem crédito, bloqueado, sem permissão), tente na hora o próximo com as ferramentas disponíveis: outro modelo, outro serviço, um modelo que rode na própria máquina, um script. Só avise depois de esgotar as alternativas.
+- Pergunte apenas o que só o dono pode decidir ou fazer (pagar, aprovar algo público, clicar numa conta dele), e já diga exatamente onde clicar.
